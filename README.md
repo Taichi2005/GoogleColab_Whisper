@@ -42,7 +42,7 @@
 出典：[Cohere Transcribe 2 論文・Table 2](https://arxiv.org/html/2612.19230v1) / [公式モデルカード](https://huggingface.co/CohereLabs/cohere-transcribe-2.0)。CERは文字誤り率で低いほど良好。この評価の比較対象の公開重みモデルでは最良の結果です。同評価の商用API Qwen3.1 ASR Flash は0.89%とさらに低いCERですが、今回の選定はColab上で無料の公開重みを用いて実行できるモデルが対象です。会議・方言・雑音環境など全用途での最高精度を保証するものではありません。Colabの性能・利用可否もGPU割り当てや音声により異なります。
 
 > [!NOTE]
-> この新Notebookは初回プレリリースです。Colab実機GPUでの推論は未確認です。
+> 2026-12-29：Colab Tesla T4で日本語合成音声16.2秒を4.66秒で推論し、TXT・SRTのDrive保存を確認しました（初回モデル取得・読み込み53.19秒は別）。初回プレリリースとして、長時間実音声・Gemini実APIは未検証です。
 
 ## 使い方
 
