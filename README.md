@@ -62,7 +62,7 @@ KoeFlux ASR（旧 GoogleColab_Whisper）は、**Haas-ja v1.5 ONNX FP16** を標�
 - 既存のDrive階層・入力・出力設定、任意のGemini処理（初期値は無効）を維持する設計。
 - 意図しないCPUへの自動切替を避け、CPU対応プリセットは明示許可した場合のみ利用。
 
-[Modern GPUの利用ガイド](docs/modern-colab-guide.md)
+[Modern GPUの利用ガイド](docs/modern-colab-guide.md) · [Release / 配布ファイル](https://github.com/Taichi2005/koeflux-asr/releases/tag/modern-gpu-2026.12.29) · [QA記録](docs/modern-qa.md)
 
 > [!NOTE]
 > Modern GPU版は別ファイルでのプレビューです。従来のGPU/CPU版やTPU版を置き換えるものではありません。実機推論は未確認のため現行版を維持しています。従来版のT4・CPU試験と今回の実測を混同しません。
