@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" aria-labelledby="t d">
+<title id="t">KoeFlux ASR Cloud Cards</title><desc id="d">Five entry points: Kaggle dual GPU notebooks, Modal batch GPU, Hugging Face ZeroGPU Gradio, portable CUDA Jupyter and fixed speech APIs Cloudflare/Groq. Source preview, live cloud execution not verified.</desc>
+<defs><linearGradient id="bg"><stop stop-color="#101729"/><stop offset="1" stop-color="#112e40"/></linearGradient><linearGradient id="accent"><stop stop-color="#82e9d4"/><stop offset="1" stop-color="#a8baff"/></linearGradient></defs>
+<rect width="1200" height="460" rx="26" fill="url(#bg)"/><rect x="1" y="1" width="1198" height="458" rx="25" fill="none" stroke="#4a6787"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="42" y="43" font-size="16" font-weight="700" letter-spacing="2" fill="#8de7d5">KOEFLUX ASR / MULTI-CLOUD</text>
+<text x="42" y="92" font-size="43" font-weight="800" fill="url(#accent)">Cloud Cards</text>
+<text x="42" y="122" font-size="21" fill="#c5d9ea">One Japanese-first workflow, multiple execution environments.</text>
+<rect x="42" y="148" width="360" height="120" rx="17" fill="#1a3844" stroke="#479e96"/><text x="64" y="180" font-size="23" fill="#eefdfa" font-weight="800">Kaggle</text><text x="64" y="210" font-size="17" fill="#b8e3dc">Native notebook · T4 x2</text><text x="64" y="240" font-size="15" fill="#e0eef2">Parallel file-level dispatch</text>
+<rect x="420" y="148" width="360" height="120" rx="17" fill="#1c314b" stroke="#5578aa"/><text x="442" y="180" font-size="23" fill="#eff8ff" font-weight="800">Modal</text><text x="442" y="210" font-size="17" fill="#b6d0f3">Serverless GPU · local CLI</text><text x="442" y="240" font-size="15" fill="#e0eaf6">Explicit upload and billing consent</text>
+<rect x="798" y="148" width="360" height="120" rx="17" fill="#35324c" stroke="#9d8bb8"/><text x="820" y="180" font-size="23" fill="#f9f6ff" font-weight="800">Hugging Face</text><text x="820" y="210" font-size="17" fill="#dccef4">ZeroGPU · Gradio Space</text><text x="820" y="240" font-size="15" fill="#ece7fa">Short, bounded inference</text>
+<rect x="42" y="285" width="548" height="120" rx="17" fill="#203344" stroke="#547a91"/><text x="64" y="317" font-size="23" fill="#eef7fc" font-weight="800">Portable CUDA Notebook</text><text x="64" y="347" font-size="17" fill="#b7d6e5">ModelScope · Databricks · Saturn · Lightning · Paperspace</text><text x="64" y="377" font-size="15" fill="#e0eaf6">Hardware and environment preflight</text>
+<rect x="608" y="285" width="550" height="120" rx="17" fill="#352e45" stroke="#a588bb"/><text x="630" y="317" font-size="23" fill="#f9f6ff" font-weight="800">Cloudflare / Groq</text><text x="630" y="347" font-size="17" fill="#e0cff2">Fixed-model speech API · local client</text><text x="630" y="377" font-size="15" fill="#ece7fa">Dry-run, explicit consent, quota guard</text>
+<text x="42" y="436" font-size="16" fill="#aabbd2">CODE PREVIEW · No provider deployment or live GPU/API inference verified.</text>
+</g></svg>

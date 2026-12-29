@@ -12,7 +12,7 @@ Haas・Cohere・Whisper などGPU/CPU 20の選択肢と、TPU専用7の選択肢
 [![Latest release](https://img.shields.io/github/v/release/Taichi2005/koeflux-asr?display_name=tag&include_prereleases&style=flat)](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-tpu-2026.12.29-r2)
 [![MIT](https://img.shields.io/github/license/Taichi2005/koeflux-asr?style=flat)](LICENSE)
 
-[English](#overview-english) · [ランタイム選択](#無料ランタイムの選び方) · [TPU専用版](#tpu専用版) · [クイックスタート](#クイックスタート) · [モデル選択](#モデル選択) · [機能一覧](#機能一覧) · [検証結果](#検証結果) · [過去のノートブック](#過去のノートブック)
+[English](#overview-english) · [Cloud Cards](#cloud-cardsコードプレビュー) · [ランタイム選択](#無料ランタイムの選び方) · [TPU専用版](#tpu専用版) · [クイックスタート](#クイックスタート) · [モデル選択](#モデル選択) · [機能一覧](#機能一覧) · [検証結果](#検証結果) · [過去のノートブック](#過去のノートブック)
 
 </div>
 
@@ -35,6 +35,22 @@ KoeFlux ASR（旧 GoogleColab_Whisper）は、**Haas-ja v1.5 ONNX FP16** を標�
 | Haas FP16 を初期選択。合計20種類のモデル・実行方式を選択可能。 | 4つの入力モード、4つの出力形式、任意の Gemini 処理を統合。 | 従来の Google Drive フォルダとノートブックを維持。入力ファイルは変更しない。 |
 
 **[GPU版を開く ↗](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)** · **[TPU版を開く ↗](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/KoeFlux_ASR_TPU.ipynb)** · [GPU版リリース](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-2026.12.29) · [TPU版リリース](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-tpu-2026.12.29-r2)
+
+## Cloud Cards（コードプレビュー）
+
+<img src="docs/assets/cloud-cards.svg" alt="KoeFlux ASR multi-cloud code preview" width="100%">
+
+Kaggle、Modal、Hugging Face ZeroGPU、Cloudflare、Groq、その他のJupyter環境向け実行カードを別フォルダに整備しました。**このブランチはソースコードのプレビューで、各サービスの実機推論・API実送信・登録・課金は未実施です。** 従来のColab GPU/CPU版・TPU版は変更していません。
+
+| カード | ソース・ガイド |
+| :--- | :--- |
+| Kaggle（T4×2 ファイル並列） | [Notebook](cloud_cards/kaggle/notebooks/KoeFlux_ASR_Kaggle.ipynb) · [ガイド](cloud_cards/kaggle/README.md) |
+| Modal（サーバーレスGPU） | [コードとガイド](cloud_cards/modal/README.md) |
+| Hugging Face ZeroGPU（短時間デモ） | [Spaceテンプレート](cloud_cards/zerogpu/README.md) |
+| Cloudflare / Groq（固定ASR API） | [APIカード](cloud_cards/api/README.md) |
+| ModelScope・Databricks・Saturn・Paperspace・Lightning | [Portable Notebook](cloud_cards/portable/notebooks/KoeFlux_ASR_Portable.ipynb) · [サービス別ガイド](cloud_cards/portable/docs/COMPATIBILITY.md) |
+
+[全Cloud Cards・依存関係・オフラインテスト](cloud_cards/README.md)
 
 ## 無料ランタイムの選び方
 

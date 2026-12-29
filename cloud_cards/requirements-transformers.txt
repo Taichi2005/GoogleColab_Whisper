@@ -1,0 +1,5 @@
+# Install in a CUDA PyTorch >=2.6 environment; Granite requires matched torchaudio.
+-r requirements-common.txt
+transformers==5.27.1
+soundfile>=0.13.0,<1
+sentencepiece>=0.2.0,<1
