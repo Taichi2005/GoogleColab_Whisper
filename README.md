@@ -12,7 +12,7 @@ Haas・Cohere・Whisper などGPU/CPU 20の選択肢と、TPU専用7の選択肢
 [![Latest release](https://img.shields.io/github/v/release/Taichi2005/koeflux-asr?display_name=tag&include_prereleases&style=flat)](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-tpu-2026.12.29)
 [![MIT](https://img.shields.io/github/license/Taichi2005/koeflux-asr?style=flat)](LICENSE)
 
-[English](#overview-english) · [TPU専用版](#tpu専用版) · [クイックスタート](#クイックスタート) · [モデル選択](#モデル選択) · [機能一覧](#機能一覧) · [検証結果](#検証結果) · [過去のノートブック](#過去のノートブック)
+[English](#overview-english) · [ランタイム選択](#無料ランタイムの選び方) · [TPU専用版](#tpu専用版) · [クイックスタート](#クイックスタート) · [モデル選択](#モデル選択) · [機能一覧](#機能一覧) · [検証結果](#検証結果) · [過去のノートブック](#過去のノートブック)
 
 </div>
 
@@ -22,7 +22,7 @@ Haas・Cohere・Whisper などGPU/CPU 20の選択肢と、TPU専用7の選択肢
 
 **KoeFlux ASR** is a Japanese-first automatic speech recognition (ASR) and speech-to-text notebook for Google Colab. It is a practical Whisper alternative for transcribing Japanese audio and video, with 20 selectable GPU/CPU model/runtime presets and a separate 7-preset TPU edition, including Haas-ja v1.5, Cohere Transcribe 2, Whisper, KLab ASR, Kanaria, Kitsune, IBM Granite TurboCTC and NVIDIA Parakeet. Use Google Drive or permitted URL sources, generate TXT, timed TXT, SRT subtitles and JSON processing metadata, and optionally summarize or translate results with Gemini. Speech recognition itself does not require a paid API key.
 
-**Quick start:** [Open in Google Colab](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb), select a GPU runtime, run setup and Drive mounting, choose the input and model, then run transcription. Haas ONNX FP16 is the Japanese-first default. CPU/GPU requirements and individual model licenses apply; the additional experimental presets have limited verification and are not all tested end-to-end in Colab.
+**Quick start:** [Open in Google Colab](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb), select a GPU runtime, run setup and Drive mounting, choose the input and model, then run transcription. Haas ONNX FP16 is the Japanese-first default. Use T4 + Haas FP16 for practical Japanese transcription; try the v5e-1 TPU edition for experimental inference and Granite TurboCTC as a speed-oriented candidate (hardware inference unverified). CPU/GPU requirements and individual model licenses apply; the additional experimental presets have limited verification and are not all tested end-to-end in Colab.
 
 Formerly known as **GoogleColab_Whisper** / GoogleColab Whisper. The KoeFlux rebrand changes notebook headings, opening badges and documentation; the 20-preset Python code cells are unchanged. Existing notebook filenames, Google Drive folder structure, releases and commit history are retained.
 
@@ -34,7 +34,39 @@ KoeFlux ASR（旧 GoogleColab_Whisper）は、**Haas-ja v1.5 ONNX FP16** を標�
 | :--- | :--- | :--- |
 | Haas FP16 を初期選択。合計20種類のモデル・実行方式を選択可能。 | 4つの入力モード、4つの出力形式、任意の Gemini 処理を統合。 | 従来の Google Drive フォルダとノートブックを維持。入力ファイルは変更しない。 |
 
-**[最新版をすぐ開く ↗](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)** 　·　 [ダウンロード・更新履歴 ↗](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-tpu-2026.12.29)
+**[GPU版を開く ↗](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)** · **[TPU版を開く ↗](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/KoeFlux_ASR_TPU.ipynb)** · [GPU版リリース](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-2026.12.29) · [TPU版リリース](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-tpu-2026.12.29)
+
+## 無料ランタイムの選び方
+
+<img src="docs/assets/runtime-comparison.svg" alt="T4 GPUとv5e-1 TPUの公式性能・おすすめモデルと検証状況の比較" width="100%">
+
+**日本語の文字起こしをすぐ始めるなら、T4＋Haas FP16を推奨します。** v5e-1はより高い理論性能を持ちますが、TPU版の実機動作は未確認です。
+
+| 比較項目 | Tesla T4 GPU | TPU v5e-1 |
+| :--- | :--- | :--- |
+| 16ビット理論演算性能 | FP16 65 TFLOPS | BF16 197 TFLOPS |
+| メモリ | 16 GB GDDR6 | 16 GiB HBM |
+| メモリ帯域幅（公称） | 約320 GB/s | 800 GB/s |
+| ランタイム | CUDA / ONNX Runtime / CTranslate2 等 | TorchTPU / BF16 |
+| KoeFlux での実機検証 | Haas FP16 と Cohere 2 の前版を確認済み | TPUの割当不可、モデル推論未確認 |
+| 無料枠でのおすすめ | **まずはこちら** | **実験・比較に** |
+
+理論演算性能は約3.0倍、帯域幅は約2.5倍ですが、FP16とBF16のピーク値の比較にすぎません。モデル、バッチ、入出力、コンパイルやデコードにより実際の速度は変わります。Colabの無料・有料枠とも割当は空き状況に依存し、無料枠での利用を保証するものではありません。
+
+| 目的 | T4 GPU版 | v5e-1 TPU版 |
+| :--- | :--- | :--- |
+| まず使う・バランス | **`haas-ja-v1.5`** (FP16、既定) | **`whisper-large-v3-turbo-tpu`** (BF16、既定・プレビュー) |
+| 日本語精度を重視 | `haas-ja-v1.5` | `cohere2-tpu` / `whisper-large-v3-tpu`（比較候補） |
+| 短時間で大量処理する候補 | `granite-turboctc` / `whisper-large-v3-turbo` | `granite-turboctc-tpu`（実測前の候補） |
+| 詳細なタイムスタンプ | `cohere2` | TPU版はクリップ境界単位 |
+
+T4のHaas ONNX FP16は、エンコーダーをCUDAで実行し、公式NumPyデコーダーをCPUで処理します。T4上の前版実測では同じ16.15秒の合成日本語音声でHaasが0.78秒、Cohereが2.94秒（認識・保存、モデル準備除外）。これは短い1音源の確認で、他モデルや長時間音声の順位ではありません。Granite TurboCTCは470Mの非自己回帰CTCで並列処理の有力候補ですが、KoeFluxでのT4/TPU実測速度は未確認です。
+
+**初期設定:** GPU/CPU版を含むGPU向け12本は `accelerator: GPU` / `gpuType: T4`。TPU専用版は `accelerator: TPU` で、v5e-1を推奨するものの機種固定は確認されていません。有料枠ではH100・G4・A100・L4やv6e-1を手動選択できます（利用可否はプラン・空き状況による。全機種・全モデルの実機検証は未実施）。
+
+出典：[NVIDIA T4公式仕様](https://www.nvidia.com/ja-jp/data-center/tesla-t4/) · [Google TPU公式仕様](https://docs.cloud.google.com/compute/docs/tpus/tpu-machines) · [Colab公式FAQ](https://research.google.com/colaboratory/faq.html?hl=ja) · [Haas ONNXモデルカード](https://huggingface.co/third-intelligence/Haas-ja-v1.5-ONNX) · [Granite公式モデルカード](https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc)
+
+[ランタイムとモデルの選択ガイド（ダウンロード可能）](docs/runtime-guide.md)
 
 ## TPU専用版
 
@@ -89,7 +121,7 @@ Kitsuneは非商用利用に限られます。Haas ONNX、GGUF/speech.cpp、CUDA
 <img src="docs/assets/workflow.svg" alt="Google Drive または URL から入力し、Colab でモデルを選択して文字起こしを実行し、TXT・字幕・JSON を保存" width="100%">
 
 1. 上の **Open in Colab** から最新版を開きます。
-2. Colab の「ランタイム」→「ランタイムのタイプを変更」から GPU を選択します。
+2. Colab の「ランタイム」→「ランタイムのタイプを変更」から T4 GPU を選択します（TPU版は上の専用手順を参照）。
 3. 環境構築・Google Drive マウントのセルを順番に実行します。
 4. 入力モードを選び、ファイルまたは URL を指定。モデルと出力形式を確認します。
 5. 文字起こしを実行し、ログと保存されたファイルを確認します。

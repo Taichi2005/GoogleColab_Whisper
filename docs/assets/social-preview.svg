@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
-<title id="title">KoeFlux ASR — Japanese speech-to-text for Google Colab</title><desc id="desc">Twenty speech recognition model and runtime presets. Haas FP16 is the default.</desc>
+<title id="title">KoeFlux ASR — Japanese speech-to-text for Google Colab</title><desc id="desc">Twenty GPU/CPU presets and seven experimental TPU presets. Haas FP16 is the GPU default.</desc>
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101629"/><stop offset=".55" stop-color="#172540"/><stop offset="1" stop-color="#0a2830"/></linearGradient>
 <radialGradient id="glow"><stop stop-color="#36c9b2" stop-opacity=".22"/><stop offset="1" stop-color="#36c9b2" stop-opacity="0"/></radialGradient>
@@ -18,9 +18,9 @@
 <text x="68" y="352" font-size="36" fill="#d0deed">for Google Colab</text>
 <g transform="translate(67 416)">
 <rect width="570" height="111" rx="18" fill="#113942" stroke="#399f94" stroke-width="1.5"/>
-<text x="21" y="77" font-size="70" font-weight="800" fill="#80ebd7">20</text>
-<text x="119" y="45" font-size="27" font-weight="700" fill="#f0fbfc">MODEL / RUNTIME PRESETS</text>
-<text x="120" y="78" fill="#b9d9dd" font-size="23">Haas FP16 default · GPU / CPU options</text>
+<text x="21" y="77" font-size="49" font-weight="800" fill="#80ebd7">20+7</text>
+<text x="171" y="45" font-size="23" font-weight="700" fill="#f0fbfc">GPU / CPU + TPU PRESETS</text>
+<text x="172" y="78" fill="#b9d9dd" font-size="21">Haas FP16 / Whisper Turbo</text>
 </g>
 <g transform="translate(698 151) scale(1.05)"><g>
 <rect width="492" height="318" rx="23" fill="#0b1627" stroke="#48677f" stroke-width="1.5"/>

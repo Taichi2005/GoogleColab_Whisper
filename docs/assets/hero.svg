@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
 <title id="title">KoeFlux ASR — Japanese-first transcription</title>
-<desc id="desc">Japanese speech-to-text for Google Colab. Twenty model and runtime presets, with Haas FP16 as the default. Audio becomes a transcript, timed text, subtitles and run metadata.</desc>
+<desc id="desc">Japanese speech-to-text for Google Colab. Twenty GPU/CPU presets and seven experimental TPU presets. Haas FP16 is the GPU default. Audio becomes a transcript, timed text, subtitles and run metadata.</desc>
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101629"/><stop offset=".55" stop-color="#172540"/><stop offset="1" stop-color="#0a2830"/></linearGradient>
 <radialGradient id="glow"><stop stop-color="#36c9b2" stop-opacity=".22"/><stop offset="1" stop-color="#36c9b2" stop-opacity="0"/></radialGradient>
@@ -16,12 +16,12 @@
 <g transform="translate(49 42)"><g transform="translate(0 0)"><rect width="54" height="54" rx="15" fill="#7ee7d1"/><g stroke="#102b33" stroke-width="4.6" stroke-linecap="round" fill="none"><path d="M12 27h0m7-10v20m8-29v38m8-28v18m7-9h0"/></g></g><text x="71" y="22" font-size="18" font-weight="700" letter-spacing="2" fill="#8ce8d5">TAICHI2005</text><text x="71" y="43" font-size="16" fill="#a5b7d0">GOOGLE COLAB · 2026.12</text></g>
 <text x="47" y="176" font-size="70" font-weight="800" letter-spacing="-2.3" fill="#f8fbff">KoeFlux <tspan fill="url(#accent)">ASR</tspan></text>
 <text x="50" y="238" font-size="38" font-weight="700" letter-spacing="-.8" fill="url(#accent)">Japanese-first transcription</text>
-<text x="51" y="281" font-size="25" fill="#c9d8e9">Speech to text in one notebook.</text>
+<text x="51" y="281" font-size="25" fill="#c9d8e9">Two editions. One workflow.</text>
 <g transform="translate(49 321)">
 <rect width="540" height="76" rx="17" fill="#113942" stroke="#3d9d96"/>
-<text x="18" y="52" font-size="52" font-weight="800" fill="#80ebd7">20</text>
-<text x="91" y="32" font-size="23" font-weight="700" fill="#edf7f8">MODEL / RUNTIME PRESETS</text>
-<text x="92" y="56" font-size="19" fill="#b8dadc">Haas FP16 default · GPU / CPU options</text>
+<text x="18" y="52" font-size="39" font-weight="800" fill="#80ebd7">20+7</text>
+<text x="137" y="32" font-size="22" font-weight="700" fill="#edf7f8">GPU / CPU + TPU PRESETS</text>
+<text x="138" y="56" font-size="18" fill="#b8dadc">Haas FP16 / Whisper Turbo</text>
 </g>
 <g transform="translate(654 50) scale(1.003)"><g>
 <rect width="492" height="318" rx="23" fill="#0b1627" stroke="#48677f" stroke-width="1.5"/>
