@@ -20,7 +20,7 @@
 <rect width="570" height="111" rx="18" fill="#113942" stroke="#399f94" stroke-width="1.5"/>
 <text x="21" y="77" font-size="49" font-weight="800" fill="#80ebd7">20+7</text>
 <text x="171" y="45" font-size="23" font-weight="700" fill="#f0fbfc">GPU / CPU + TPU PRESETS</text>
-<text x="172" y="78" fill="#b9d9dd" font-size="21">Haas FP16 / Whisper Turbo</text>
+<text x="172" y="78" fill="#b9d9dd" font-size="21">Haas FP16 / Granite CTC</text>
 </g>
 <g transform="translate(698 151) scale(1.05)"><g>
 <rect width="492" height="318" rx="23" fill="#0b1627" stroke="#48677f" stroke-width="1.5"/>

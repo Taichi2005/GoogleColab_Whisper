@@ -1,5 +1,5 @@
 # KoeFlux ASR | ランタイム & モデル選択ガイド
-更新: 2026-12-29 · ドキュメント更新（ノートブック本体は変更なし）
+更新: 2026-12-29 · TPU既定モデル変更（r2）
 
 [GPU版をColabで開く](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb) · [TPU版をColabで開く](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/KoeFlux_ASR_TPU.ipynb)
 
@@ -20,12 +20,12 @@
 
 | 目的 | T4 GPU版 | v5e-1 TPU版 |
 | :--- | :--- | :--- |
-| まず使う・バランス | **`haas-ja-v1.5`** (FP16、既定) | **`whisper-large-v3-turbo-tpu`** (BF16、既定・プレビュー) |
+| まず使う・バランス | **`haas-ja-v1.5`** (FP16、既定) | **`granite-turboctc-tpu`** (BF16、既定・プレビュー) |
 | 日本語精度を重視 | `haas-ja-v1.5` | `cohere2-tpu` / `whisper-large-v3-tpu`（比較候補） |
 | 短時間で大量処理する候補 | `granite-turboctc` / `whisper-large-v3-turbo` | `granite-turboctc-tpu`（実測前の候補） |
 | 詳細なタイムスタンプ | `cohere2` | TPU版はクリップ境界単位 |
 
-T4のHaas ONNX FP16は、エンコーダーをCUDAで実行し、公式NumPyデコーダーをCPUで処理します。T4上の前版実測では同じ16.15秒の合成日本語音声でHaasが0.78秒、Cohereが2.94秒（認識・保存、モデル準備除外）。これは短い1音源の確認で、他モデルや長時間音声の順位ではありません。Granite TurboCTCは470Mの非自己回帰CTCで並列処理の有力候補ですが、KoeFluxでのT4/TPU実測速度は未確認です。
+T4のHaas ONNX FP16は、エンコーダーをCUDAで実行し、公式NumPyデコーダーをCPUで処理します。T4上の前版実測では同じ16.15秒の合成日本語音声でHaasが0.78秒、Cohereが2.94秒（認識・保存、モデル準備除外）。これは短い1音源の確認で、他モデルや長時間音声の順位ではありません。Granite TurboCTCは470Mの非自己回帰CTCで並列処理の有力候補のため、TPU版の既定値に採用しました。言語は自動認識します。KoeFluxでのT4/TPU実測速度は未確認で、最速・最高精度を保証しません。Whisper Turboも選択可能です。
 
 **初期設定:** GPU/CPU版を含むGPU向け12本は `accelerator: GPU` / `gpuType: T4`。TPU専用版は `accelerator: TPU` で、v5e-1を推奨するものの機種固定は確認されていません。有料枠ではH100・G4・A100・L4やv6e-1を手動選択できます（利用可否はプラン・空き状況による。全機種・全モデルの実機検証は未実施）。
 
@@ -34,9 +34,9 @@ T4のHaas ONNX FP16は、エンコーダーをCUDAで実行し、公式NumPyデ�
 ## 推奨設定
 
 - GPU版: T4、`model_preset = "haas-ja-v1.5"`、`precision = "float16"`、`language = "ja"`。
-- TPU版: v5e-1、`model_preset = "whisper-large-v3-turbo-tpu"`、`precision = "auto"`（BF16）、`language = "ja"`。実機演算チェックが成功してからDriveを接続します。
+- TPU版: v5e-1、`model_preset = "granite-turboctc-tpu"`、`precision = "auto"`（BF16）、`language = "ja"`。実機演算チェックが成功してからDriveを接続します。
 - TPU枠が割り当てられない場合、CPUへ接続せずGPU版に戻る方法を推奨します。
 
-**English:** T4 + Haas ONNX FP16 is the practical Japanese-first recommendation based on a prior T4 smoke test. The v5e-1 TPU has higher theoretical BF16 throughput, but the TPU edition is experimental and actual hardware inference is unverified. Granite TurboCTC is a promising speed-oriented candidate, not a measured winner.
+**English:** T4 + Haas ONNX FP16 is the practical Japanese-first recommendation based on a prior T4 smoke test. The v5e-1 TPU has higher theoretical BF16 throughput, but the TPU edition is experimental and actual hardware inference is unverified. Granite TurboCTC is now the TPU default for its compact non-autoregressive CTC architecture, not a measured winner.
 
-[Repository / full documentation](https://github.com/Taichi2005/koeflux-asr) · [GPU release](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-2026.12.29) · [TPU release](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-tpu-2026.12.29)
+[Repository / full documentation](https://github.com/Taichi2005/koeflux-asr) · [GPU release](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-2026.12.29) · [TPU release](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-tpu-2026.12.29-r2)

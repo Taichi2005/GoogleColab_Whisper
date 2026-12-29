@@ -9,7 +9,7 @@ Haas・Cohere・Whisper などGPU/CPU 20の選択肢と、TPU専用7の選択肢
 
 [![GPU / CPU Edition](https://img.shields.io/badge/Colab-GPU%20%2F%20CPU-1e8e3e?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)
 [![TPU Edition](https://img.shields.io/badge/Colab-TPU%20Edition-5367e8?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/KoeFlux_ASR_TPU.ipynb)
-[![Latest release](https://img.shields.io/github/v/release/Taichi2005/koeflux-asr?display_name=tag&include_prereleases&style=flat)](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-tpu-2026.12.29)
+[![Latest release](https://img.shields.io/github/v/release/Taichi2005/koeflux-asr?display_name=tag&include_prereleases&style=flat)](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-tpu-2026.12.29-r2)
 [![MIT](https://img.shields.io/github/license/Taichi2005/koeflux-asr?style=flat)](LICENSE)
 
 [English](#overview-english) · [ランタイム選択](#無料ランタイムの選び方) · [TPU専用版](#tpu専用版) · [クイックスタート](#クイックスタート) · [モデル選択](#モデル選択) · [機能一覧](#機能一覧) · [検証結果](#検証結果) · [過去のノートブック](#過去のノートブック)
@@ -34,7 +34,7 @@ KoeFlux ASR（旧 GoogleColab_Whisper）は、**Haas-ja v1.5 ONNX FP16** を標�
 | :--- | :--- | :--- |
 | Haas FP16 を初期選択。合計20種類のモデル・実行方式を選択可能。 | 4つの入力モード、4つの出力形式、任意の Gemini 処理を統合。 | 従来の Google Drive フォルダとノートブックを維持。入力ファイルは変更しない。 |
 
-**[GPU版を開く ↗](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)** · **[TPU版を開く ↗](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/KoeFlux_ASR_TPU.ipynb)** · [GPU版リリース](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-2026.12.29) · [TPU版リリース](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-tpu-2026.12.29)
+**[GPU版を開く ↗](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)** · **[TPU版を開く ↗](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/KoeFlux_ASR_TPU.ipynb)** · [GPU版リリース](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-2026.12.29) · [TPU版リリース](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-tpu-2026.12.29-r2)
 
 ## 無料ランタイムの選び方
 
@@ -55,12 +55,12 @@ KoeFlux ASR（旧 GoogleColab_Whisper）は、**Haas-ja v1.5 ONNX FP16** を標�
 
 | 目的 | T4 GPU版 | v5e-1 TPU版 |
 | :--- | :--- | :--- |
-| まず使う・バランス | **`haas-ja-v1.5`** (FP16、既定) | **`whisper-large-v3-turbo-tpu`** (BF16、既定・プレビュー) |
+| まず使う・バランス | **`haas-ja-v1.5`** (FP16、既定) | **`granite-turboctc-tpu`** (BF16、既定・プレビュー) |
 | 日本語精度を重視 | `haas-ja-v1.5` | `cohere2-tpu` / `whisper-large-v3-tpu`（比較候補） |
 | 短時間で大量処理する候補 | `granite-turboctc` / `whisper-large-v3-turbo` | `granite-turboctc-tpu`（実測前の候補） |
 | 詳細なタイムスタンプ | `cohere2` | TPU版はクリップ境界単位 |
 
-T4のHaas ONNX FP16は、エンコーダーをCUDAで実行し、公式NumPyデコーダーをCPUで処理します。T4上の前版実測では同じ16.15秒の合成日本語音声でHaasが0.78秒、Cohereが2.94秒（認識・保存、モデル準備除外）。これは短い1音源の確認で、他モデルや長時間音声の順位ではありません。Granite TurboCTCは470Mの非自己回帰CTCで並列処理の有力候補ですが、KoeFluxでのT4/TPU実測速度は未確認です。
+T4のHaas ONNX FP16は、エンコーダーをCUDAで実行し、公式NumPyデコーダーをCPUで処理します。T4上の前版実測では同じ16.15秒の合成日本語音声でHaasが0.78秒、Cohereが2.94秒（認識・保存、モデル準備除外）。これは短い1音源の確認で、他モデルや長時間音声の順位ではありません。Granite TurboCTCは470Mの非自己回帰CTCで並列処理の有力候補のため、TPU版の既定値に採用しました。言語は自動認識します。KoeFluxでのT4/TPU実測速度は未確認で、最速・最高精度を保証しません。Whisper Turboも選択可能です。
 
 **初期設定:** GPU/CPU版を含むGPU向け12本は `accelerator: GPU` / `gpuType: T4`。TPU専用版は `accelerator: TPU` で、v5e-1を推奨するものの機種固定は確認されていません。有料枠ではH100・G4・A100・L4やv6e-1を手動選択できます（利用可否はプラン・空き状況による。全機種・全モデルの実機検証は未実施）。
 
@@ -78,7 +78,7 @@ TPU Edition はTPU専用ノートブックです。既存のGPU/CPU統合版を�
 | :--- | :--- | :--- |
 | Colab | [開く](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb) | [開く](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/KoeFlux_ASR_TPU.ipynb) |
 | 選択肢 | 20プリセット | 7プリセット |
-| 標準 | Haas-ja v1.5 ONNX FP16 | Whisper large-v3-turbo TPU |
+| 標準 | Haas-ja v1.5 ONNX FP16 | Granite TurboCTC TPU |
 | ランタイム | CUDA GPU / 一部CPU | TPU v5e-1 / v6e-1（可視1デバイス） |
 | 検証状況 | 下記GPU/CPU実測記録 | 独立QA合格（静的・モック・実FFmpeg）。TPU実機推論未確認 |
 
@@ -86,9 +86,9 @@ TPU Edition はTPU専用ノートブックです。既存のGPU/CPU統合版を�
 
 | プリセット | モデルライセンス |
 | :--- | :--- |
-| **whisper-large-v3-turbo-tpu（標準）** | [MIT](https://huggingface.co/openai/whisper-large-v3-turbo) |
+| whisper-large-v3-turbo-tpu | [MIT](https://huggingface.co/openai/whisper-large-v3-turbo) |
 | whisper-large-v3-tpu | [Apache-2.0](https://huggingface.co/openai/whisper-large-v3) |
-| granite-turboctc-tpu | [Apache-2.0](https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc) |
+| **granite-turboctc-tpu（標準）** | [Apache-2.0](https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc) |
 | kitsune-p0.3b-tpu | [CC BY-NC 4.0](https://huggingface.co/Multy123/kitsune-transcribe-p0.3b-ja) |
 | kitsune-p0.1b-tpu | [CC BY-NC 4.0](https://huggingface.co/Multy123/kitsune-transcribe-p0.1b-ja) |
 | kitsune-p0.05b-tpu | [CC BY-NC 4.0](https://huggingface.co/Multy123/kitsune-transcribe-p0.05b-ja) |
