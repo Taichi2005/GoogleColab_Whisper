@@ -94,7 +94,7 @@ MyDrive/
 
 ### 新しい高速・軽量プリセット（13種類）
 
-従来の7種類に加え、合計20種類のモデル・実行方式から選べるようになりました。標準の Haas FP16 は維持。追加モデルは静的・モック検証済みで、Kanaria Q4_KのLinux CPU直接推論も確認しました。Colab実機推論は未確認です。
+従来の7種類に加え、合計20種類のモデル・実行方式から選べるようになりました。標準の Haas FP16 は維持。追加モデルは静的・モック検証済みで、Kanaria Q4_K、KLab Q4_K、Haas Q6_KのLinux CPU直接推論も確認しました。Colab実機推論は未確認です。
 
 <details open>
 <summary>モデル・実行方式・使用条件</summary>
@@ -178,7 +178,7 @@ RTFxは音声長を推論時間で割った倍率で、個別ファイルの待�
 
 ### 今回の拡張版の直接ワーカー実測
 
-固定した speech.cpp v0.20.3 と Kanaria Q4_K のモデル・バイナリSHAを照合し、Linux CPUで[公開日本語音声サンプル](https://huggingface.co/datasets/japanese-asr/ja_asr.common_voice_8_0/resolve/main/sample.flac) 6.984秒を使って直接推論を確認しました。worker protocol 4のCPU準備成功、モデルロード6.866秒、CPU 2スレッドで認識4.429秒、日本語出力、正常終了（exit 0）。これはワーカー単体のスモークテストであり、Colabでの統合Notebook全セル実行、認識精度の評価、または一般的な速度ベンチマークではありません。
+固定した speech.cpp v0.20.3 と Kanaria Q4_K のモデル・バイナリSHAを照合し、Linux CPUで[公開日本語音声サンプル](https://huggingface.co/datasets/japanese-asr/ja_asr.common_voice_8_0/resolve/main/sample.flac) 6.984秒を使って直接推論を確認しました。worker protocol 4のCPU準備成功、モデルロード6.866秒、CPU 2スレッドで認識4.429秒、日本語出力、正常終了（exit 0）。KLab Q4_K も同じ6.984秒音声で、モデル346,903,552バイト・SHAを確認し、worker protocol 4のCPU動作成功、モデルロード12.004秒、CPU 2スレッドで認識7.396秒、日本語出力（仕様どおり句読点なし）、正常終了（exit 0）を確認しました。Haas Q6_Kも同一音声でモデル536,358,176バイト・SHAを照合し、固定ワーカーのprotocol 4 CPU準備成功、起動7.375秒、CPU 2スレッドでverbatim認識4.699秒、intended再認識2.738秒（同一の日本語出力）、正常終了（exit 0）を確認しました。これらはワーカー単体のスモークテストであり、Colabでの統合Notebook全セル実行、認識精度の評価、または一般的な速度ベンチマークではありません。
 
 
 今回の追加13プリセットは静的検証・モック検証済みですが、Colab実機推論は未確認です。以下は**前版（Haas対応版）**の独立QA・Colab実機GPU検証記録です。
