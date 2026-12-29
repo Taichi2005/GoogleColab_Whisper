@@ -241,10 +241,17 @@ def launch(config, *, gemini_key=None, plan_only=False):
         plan_path=work/"plan.json"
         _write_json(plan_path,plan)
         envdir=work/"venv"
-        _stream([sys.executable,"-I","-m","venv","--system-site-packages",envdir],env)
+        # Colab may omit or break ensurepip. Reuse the shipped pip module, not the
+        # base interpreter's install target; provenance is checked before any pip.
+        _stream([sys.executable,"-I","-m","venv","--system-site-packages","--without-pip",envdir],env)
         python=_python_path(envdir)
         # Verify interpreter provenance before permitting any pip call.
         _worker(python,"provenance",config_path,work/"provenance.json",env,facts_path=facts_path,redact=redact)
+        _stream([python,"-I","-c",
+                 'import sys,sysconfig,pathlib,pip; p=pathlib.Path(sys.prefix).resolve(); '
+                 'assert p!=pathlib.Path(sys.base_prefix).resolve(); '
+                 'assert all(pathlib.Path(sysconfig.get_path(k)).resolve().is_relative_to(p) '
+                 'for k in ("purelib","platlib")); print("Isolated pip", pip.__version__)'],env)
         _install_dependencies(python,plan,facts,work,env)
         _worker(python,"verify",config_path,work/"verify.json",env,facts_path=facts_path,plan_path=plan_path,redact=redact)
         run_env=env.copy()

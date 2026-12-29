@@ -66,9 +66,18 @@ class IsolationQA(unittest.TestCase):
         result,stream,install=self._launch(cfg())
         self.assertEqual(result,STATS)
         self.assertEqual([x[0] for x in self.calls],["preflight","provenance","verify","run"])
-        stream.assert_called_once(); install.assert_called_once()
-        self.assertIn("--system-site-packages",stream.call_args.args[0])
+        self.assertEqual(stream.call_count, 2); install.assert_called_once()
+        self.assertIn("--system-site-packages",stream.call_args_list[0].args[0])
+        self.assertIn("--without-pip",stream.call_args_list[0].args[0])
+        self.assertIn("sysconfig.get_path",stream.call_args_list[1].args[0][-1])
+        self.assertIn("import sys,sysconfig,pathlib,pip",stream.call_args_list[1].args[0][-1])
         self.assertFalse(self.work.exists())
+    def test_missing_inherited_pip_fails_closed(self):
+        with patch.object(L.shutil,"which",return_value="/bin/mock"),patch.object(L,"_worker",side_effect=self._worker),patch.object(L,"_stream",side_effect=[None,RuntimeError("pip unavailable")]),patch.object(L,"_install_dependencies") as install:
+            with self.assertRaises(RuntimeError): L.launch(cfg())
+            self.assertEqual([x[0] for x in self.calls],["preflight","provenance"])
+            install.assert_not_called()
+
     def test_optional_secret_only_run_no_config_leak(self):
         config=cfg(); config["gemini_enabled"]=True
         with patch.dict(os.environ,{"HF_TOKEN":"fake","API_KEY":"fake","PYTHONPATH":"fake"}):

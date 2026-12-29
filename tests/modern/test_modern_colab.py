@@ -288,9 +288,14 @@ class QA(unittest.TestCase):
             self.assertNotIn("KOEFLUX_GEMINI_API_KEY",env)
             return {}
         def fake_stream(command,env,**kwargs):
-            traces.append("venv")
-            self.assertIn("venv",command)
-            self.assertIn("--system-site-packages",command)
+            if "venv" in command:
+                traces.append("venv")
+                self.assertIn("--system-site-packages",command)
+                self.assertIn("--without-pip",command)
+            else:
+                traces.append("pip-provenance")
+                self.assertIn("sysconfig.get_path",command[-1])
+                self.assertIn("import sys,sysconfig,pathlib,pip",command[-1])
             self.assertNotIn("KOEFLUX_GEMINI_API_KEY",env)
         def fake_install(python,plan,facts,work,env):
             traces.append("install")
@@ -305,7 +310,7 @@ class QA(unittest.TestCase):
             self.assertFalse(result["installed"])
             traces.clear()
             result=L.launch(dict(self.conf,gemini_enabled=True),gemini_key="secret-value")
-            self.assertEqual(traces,["preflight","venv","provenance","install","verify","run"])
+            self.assertEqual(traces,["preflight","venv","provenance","pip-provenance","install","verify","run"])
             self.assertEqual(result["completed"],1)
         self.assertTrue(all(not p.exists() for p in config_paths))
         self.assertFalse((self.d/"output").exists())
