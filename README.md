@@ -9,10 +9,10 @@ Haas・Cohere・Whisper などGPU/CPU 20の選択肢と、TPU専用7の選択肢
 
 [![GPU / CPU Edition](https://img.shields.io/badge/Colab-GPU%20%2F%20CPU-1e8e3e?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)
 [![TPU Edition](https://img.shields.io/badge/Colab-TPU%20Edition-5367e8?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/KoeFlux_ASR_TPU.ipynb)
-[![Latest release](https://img.shields.io/github/v/release/Taichi2005/koeflux-asr?display_name=tag&include_prereleases&style=flat)](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-tpu-2026.12.29-r2)
+[![Latest release](https://img.shields.io/github/v/release/Taichi2005/koeflux-asr?display_name=tag&include_prereleases&style=flat)](https://github.com/Taichi2005/koeflux-asr/releases/tag/modern-gpu-2026.12.30-r2)
 [![MIT](https://img.shields.io/github/license/Taichi2005/koeflux-asr?style=flat)](LICENSE)
 
-[English](#overview-english) · [Modern GPU Preview](#modern-gpu-editionプレビュー) · [ランタイム選択](#無料ランタイムの選び方) · [TPU専用版](#tpu専用版) · [クイックスタート](#クイックスタート) · [モデル選択](#モデル選択) · [機能一覧](#機能一覧) · [検証結果](#検証結果) · [過去のノートブック](#過去のノートブック)
+[English](#overview-english) · [Modern GPU Edition](#modern-gpu-edition) · [ランタイム選択](#無料ランタイムの選び方) · [TPU専用版](#tpu専用版) · [クイックスタート](#クイックスタート) · [モデル選択](#モデル選択) · [機能一覧](#機能一覧) · [検証結果](#検証結果) · [過去のノートブック](#過去のノートブック)
 
 </div>
 
@@ -22,9 +22,9 @@ Haas・Cohere・Whisper などGPU/CPU 20の選択肢と、TPU専用7の選択肢
 
 **KoeFlux ASR** is a Japanese-first automatic speech recognition (ASR) and speech-to-text notebook for Google Colab. It is a practical Whisper alternative for transcribing Japanese audio and video, with 20 selectable GPU/CPU model/runtime presets and a separate 7-preset TPU edition, including Haas-ja v1.5, Cohere Transcribe 2, Whisper, KLab ASR, Kanaria, Kitsune, IBM Granite TurboCTC and NVIDIA Parakeet. Use Google Drive or permitted URL sources, generate TXT, timed TXT, SRT subtitles and JSON processing metadata, and optionally summarize or translate results with Gemini. Speech recognition itself does not require a paid API key.
 
-**Quick start:** [Open in Google Colab](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb), select a GPU runtime, run setup and Drive mounting, choose the input and model, then run transcription. Haas ONNX FP16 is the Japanese-first default. Use T4 + Haas FP16 for practical Japanese transcription; try the v5e-1 TPU edition for experimental inference and Granite TurboCTC as a speed-oriented candidate (hardware inference unverified). CPU/GPU requirements and individual model licenses apply; the additional experimental presets have limited verification and are not all tested end-to-end in Colab.
+**Quick start:** [Open in Google Colab](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb), select a GPU runtime, run source setup, choose and run the settings form, then run transcription (Drive mounts only if required). Haas ONNX FP16 is the Japanese-first default. Use T4 + Haas FP16 for practical Japanese transcription; try the v5e-1 TPU edition for experimental inference and Granite TurboCTC as a speed-oriented candidate (hardware inference unverified). CPU/GPU requirements and individual model licenses apply; the additional experimental presets have limited verification and are not all tested end-to-end in Colab.
 
-Formerly known as **GoogleColab_Whisper** / GoogleColab Whisper. The KoeFlux rebrand changes notebook headings, opening badges and documentation; the 20-preset Python code cells are unchanged. Existing notebook filenames, Google Drive folder structure, releases and commit history are retained.
+Formerly known as **GoogleColab_Whisper** / GoogleColab Whisper. The earlier rebrand changed headings and badges; Modern GPU uses modular code with isolated backends while retaining all 20 presets. Existing notebook filenames, Google Drive folder structure, releases and commit history are retained.
 
 ## 日本語の文字起こしに、もう迷わない
 
@@ -34,25 +34,23 @@ KoeFlux ASR（旧 GoogleColab_Whisper）は、**Haas-ja v1.5 ONNX FP16** を標�
 | :--- | :--- | :--- |
 | Haas FP16 を初期選択。合計20種類のモデル・実行方式を選択可能。 | 4つの入力モード、4つの出力形式、任意の Gemini 処理を統合。 | 従来の Google Drive フォルダとノートブックを維持。入力ファイルは変更しない。 |
 
-**[GPU版を開く ↗](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)** · **[TPU版を開く ↗](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/KoeFlux_ASR_TPU.ipynb)** · [GPU版リリース](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-2026.12.29) · [TPU版リリース](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-tpu-2026.12.29-r2)
+**[GPU版を開く ↗](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)** · **[TPU版を開く ↗](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/KoeFlux_ASR_TPU.ipynb)** · [GPU版リリース](https://github.com/Taichi2005/koeflux-asr/releases/tag/modern-gpu-2026.12.30-r2) · [TPU版リリース](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-tpu-2026.12.29-r2)
 
-## Modern GPU Edition（プレビュー）
+## Modern GPU Edition
 
-<img src="docs/assets/modern-hero.svg" alt="KoeFlux ASR Modern GPU Edition — T4向け日本語文字起こし・独立した実行環境" width="100%">
+<img src="docs/assets/modern-hero.svg" alt="KoeFlux ASR Modern GPU Edition" width="100%">
 
-[![Open Modern in Colab](https://img.shields.io/badge/Colab-Modern%20GPU%20Preview-41b9a6?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/KoeFlux_ASR_Modern.ipynb)
-[![Stable GPU / CPU](https://img.shields.io/badge/Colab-GPU%20%2F%20CPU-1e8e3e?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)
+[![Open Modern in Colab](https://img.shields.io/badge/Colab-Modern%20GPU-41b9a6?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)
+[![Legacy GPU / CPU](https://img.shields.io/badge/Colab-Legacy%20GPU%20%2F%20CPU-68737e?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/archive/Whisper_Cohere_Unified_legacy_2026.12.29.ipynb)
 [![TPU Edition](https://img.shields.io/badge/Colab-TPU-5367e8?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/KoeFlux_ASR_TPU.ipynb)
 
-既存GPU/CPU版を維持しつつ、**Google Colab T4に合わせた新しいGPU版**を設計しました。日本語認識を重視したHaas-ja v1.5 ONNX FP16を初期選択とし、既存の20モデル／実行方式を引き継ぐプレビューです。
+**T4実機検証済みのModern GPU版**を従来の統合版URLに反映しました。旧版は完全一致で保管しています。
 
-|  | 既存GPU/CPU版 | Modern GPU Preview | TPU専用版 |
+|  | Modern GPU（現行） | 旧GPU/CPU（保管） | TPU専用版 |
 | :--- | :--- | :--- | :--- |
-| 主な環境 | CUDA GPU / 一部CPU | CUDA GPU（T4対象） | TPU v5e-1 / v6e-1 |
-| モデル選択 | 20プリセット | 既存20選択肢を維持 | 7プリセット |
+| モデル | 20プリセット | 20プリセット | 7プリセット |
 | 初期選択 | Haas FP16 | Haas FP16 | Granite TurboCTC TPU |
-| 用途 | 現行の利用環境 | 新しい構成・依存関係の分離 | TPU専用 |
-| 検証状況 | 既存の実測・QA記録 | 53件オフラインQA合格・実機確認は未完了 | 既存TPUリリース記録 |
+| 検証 | 54件のオフラインQA・T4実機Haas/Cohere合格 | 既存実測記録 | TPU実機未確認 |
 
 ### Modern GPUの特色
 
@@ -62,10 +60,10 @@ KoeFlux ASR（旧 GoogleColab_Whisper）は、**Haas-ja v1.5 ONNX FP16** を標�
 - 既存のDrive階層・入力・出力設定、任意のGemini処理（初期値は無効）を維持する設計。
 - 意図しないCPUへの自動切替を避け、CPU対応プリセットは明示許可した場合のみ利用。
 
-[Modern GPUの利用ガイド](docs/modern-colab-guide.md) · [Release / 配布ファイル](https://github.com/Taichi2005/koeflux-asr/releases/tag/modern-gpu-2026.12.29) · [QA記録](docs/modern-qa.md)
+[Modern GPUの利用ガイド](docs/modern-colab-guide.md) · [Release / 配布ファイル](https://github.com/Taichi2005/koeflux-asr/releases/tag/modern-gpu-2026.12.30-r2) · [QA記録](docs/modern-qa.md)
 
 > [!NOTE]
-> Modern GPU版は別ファイルでのプレビューです。従来のGPU/CPU版やTPU版を置き換えるものではありません。実機推論は未確認のため現行版を維持しています。従来版のT4・CPU試験と今回の実測を混同しません。
+> T4でHaas FP16とCohere 2の日本語合成音声16.2秒を認識し、各4形式の出力を検証しました。他モデル・CPU・Gemini・URL取得は新版での実機未確認です。旧GPU版とTPU版は引き続き利用できます。
 
 ## 無料ランタイムの選び方
 
@@ -79,7 +77,7 @@ KoeFlux ASR（旧 GoogleColab_Whisper）は、**Haas-ja v1.5 ONNX FP16** を標�
 | メモリ | 16 GB GDDR6 | 16 GiB HBM |
 | メモリ帯域幅（公称） | 約320 GB/s | 800 GB/s |
 | ランタイム | CUDA / ONNX Runtime / CTranslate2 等 | TorchTPU / BF16 |
-| KoeFlux での実機検証 | Haas FP16 と Cohere 2 の前版を確認済み | TPUの割当不可、モデル推論未確認 |
+| KoeFlux での実機検証 | Modern版のHaas FP16 / Cohere 2を確認済み | TPUの割当不可、モデル推論未確認 |
 | 無料枠でのおすすめ | **まずはこちら** | **実験・比較に** |
 
 理論演算性能は約3.0倍、帯域幅は約2.5倍ですが、FP16とBF16のピーク値の比較にすぎません。モデル、バッチ、入出力、コンパイルやデコードにより実際の速度は変わります。Colabの無料・有料枠とも割当は空き状況に依存し、無料枠での利用を保証するものではありません。
@@ -91,7 +89,7 @@ KoeFlux ASR（旧 GoogleColab_Whisper）は、**Haas-ja v1.5 ONNX FP16** を標�
 | 短時間で大量処理する候補 | `granite-turboctc` / `whisper-large-v3-turbo` | `granite-turboctc-tpu`（実測前の候補） |
 | 詳細なタイムスタンプ | `cohere2` | TPU版はクリップ境界単位 |
 
-T4のHaas ONNX FP16は、エンコーダーをCUDAで実行し、公式NumPyデコーダーをCPUで処理します。T4上の前版実測では同じ16.15秒の合成日本語音声でHaasが0.78秒、Cohereが2.94秒（認識・保存、モデル準備除外）。これは短い1音源の確認で、他モデルや長時間音声の順位ではありません。Granite TurboCTCは470Mの非自己回帰CTCで並列処理の有力候補のため、TPU版の既定値に採用しました。言語は自動認識します。KoeFluxでのT4/TPU実測速度は未確認で、最速・最高精度を保証しません。Whisper Turboも選択可能です。
+T4のHaas ONNX FP16は、エンコーダーをCUDAで実行し、公式NumPyデコーダーをCPUで処理します。T4上の前版実測では同じ16.15秒の合成日本語音声でHaasが0.78秒、Cohereが2.94秒（認識・保存、モデル準備除外）。これは短い1音源の確認で、他モデルや長時間音声の順位ではありません。Granite TurboCTCは470Mの非自己回帰CTCで並列処理の有力候補のため、TPU版の既定値に採用しました。言語は自動認識します。KoeFluxでのT4/TPU間の同条件実測比較は未確認で、最速・最高精度を保証しません。Whisper Turboも選択可能です。
 
 **初期設定:** GPU/CPU版を含むGPU向け12本は `accelerator: GPU` / `gpuType: T4`。TPU専用版は `accelerator: TPU` で、v5e-1を推奨するものの機種固定は確認されていません。有料枠ではH100・G4・A100・L4やv6e-1を手動選択できます（利用可否はプラン・空き状況による。全機種・全モデルの実機検証は未実施）。
 
@@ -153,16 +151,16 @@ Kitsuneは非商用利用に限られます。Haas ONNX、GGUF/speech.cpp、CUDA
 
 1. 上の **Open in Colab** から最新版を開きます。
 2. Colab の「ランタイム」→「ランタイムのタイプを変更」から T4 GPU を選択します（TPU版は上の専用手順を参照）。
-3. 環境構築・Google Drive マウントのセルを順番に実行します。
-4. 入力モードを選び、ファイルまたは URL を指定。モデルと出力形式を確認します。
-5. 文字起こしを実行し、ログと保存されたファイルを確認します。
+3. ソース準備セル①を実行します。
+4. 設定フォーム②で入力・モデル・出力形式を選び、フォームを実行します。
+5. 実行セル③を実行します。必要な場合だけDriveに接続し、文字起こしと保存を確認します。
 
 > [!TIP]
 > 日本語の認識精度を重視するなら、最初は標準モデルのままで十分です。多言語や細かなタイムスタンプが必要なら Cohere Transcribe 2 を選択してください。
 
 ### Google Drive の配置
 
-KoeFluxへの名称変更ではノートブックの見出し・冒頭バッジ・ドキュメントを整備しました。20選択肢のコードセルは変更せず、既定パス・ファイル名・既存リリースも保持しています。すでにフォルダがある場合、そのまま利用できます。
+KoeFluxへの名称変更ではノートブックの見出し・冒頭バッジ・ドキュメントを整備しました。Modern GPU版は内部コードを刷新し、20選択肢・既定パス・従来のノートブックURL・既存リリースを保持しています。すでにフォルダがある場合、そのまま利用できます。
 
 ```text
 MyDrive/
@@ -296,7 +294,7 @@ RTFxは音声長を推論時間で割った倍率で、個別ファイルの待�
 
 ## 検証結果
 
-名称変更版はドキュメント・見出し・バッジの更新です。コードセルは前版から変更していません。以下の実行結果は[高速モデル拡張版のリリース](https://github.com/Taichi2005/koeflux-asr/releases/tag/unified-speed-2026.12.29)の検証記録です（前版配布Notebook SHA-256: `661de7ad2fba21505901237f4aaec5a2490fba44a419e3135c9dfe29c83592a8`）。名称変更版の全セル再実行を示すものではありません。
+過去の名称変更版はドキュメント・見出し・バッジの更新でした。以下の実行結果は[高速モデル拡張版のリリース](https://github.com/Taichi2005/koeflux-asr/releases/tag/unified-speed-2026.12.29)の検証記録です（前版配布Notebook SHA-256: `661de7ad2fba21505901237f4aaec5a2490fba44a419e3135c9dfe29c83592a8`）。Modern GPU版の実測は上記のQA記録を参照してください。
 
 
 ### 今回の拡張版の直接ワーカー実測
@@ -306,7 +304,7 @@ RTFxは音声長を推論時間で割った倍率で、個別ファイルの待�
 **Granite TurboCTCのCPU直接推論:** 公式モデルリビジョン b8e0718e5b6d70b2e079add8a07c7689c95b89f1、safetensors 946,311,576バイト、Transformers 5.27.1 / Torch 2.9.1+CPU、FP32・2スレッド。公開Julius日本語音声2.0625秒に対して、準備12.59秒、直接推論2.9244秒（初回）/ 2.1089秒（再実行）、両回の期待内容との意味上の一致、正常終了（exit 0）を確認しました。独立したCPUスモークテストであり、Colab統合NotebookやGPU動作の検証ではありません。
 
 
-今回の追加13プリセットは静的検証・モック検証済みですが、Colab実機推論は未確認です。以下は**前版（Haas対応版）**の独立QA・Colab実機GPU検証記録です。
+旧版での追加13プリセットは静的検証・モック検証済みですが、Colab実機推論は未確認です。以下は**前版（Haas対応版）**の独立QA・Colab実機GPU検証記録です。
 
 | 前版 Haas ノートブック / Tesla T4 | 結果 |
 | :--- | ---: |

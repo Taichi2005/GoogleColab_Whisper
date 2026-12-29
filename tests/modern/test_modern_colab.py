@@ -28,7 +28,7 @@ import nbformat
 PARSER = argparse.ArgumentParser()
 PARSER.add_argument("--candidate", required=True, type=Path)
 PARSER.add_argument("--source", required=True, type=Path, help="Parent directory of koeflux_colab")
-PARSER.add_argument("--baseline", default=ROOT/"notebooks"/"Whisper_Cohere_Unified.ipynb", type=Path)
+PARSER.add_argument("--baseline", default=ROOT/"notebooks"/"archive"/"Whisper_Cohere_Unified_legacy_2026.12.29.ipynb", type=Path)
 ARGS = PARSER.parse_args()
 BASE_SHA = "4ced2f756a5442d72cc37d2f67540545cb8992cd1a1528a800045246a49ede0c"
 assert hashlib.sha256(ARGS.baseline.read_bytes().replace(bytes([13,10]),bytes([10]))).hexdigest() == BASE_SHA

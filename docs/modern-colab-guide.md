@@ -1,11 +1,11 @@
-# KoeFlux ASR — Modern GPU Guide（プレビュー）
+# KoeFlux ASR — Modern GPU Guide
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/KoeFlux_ASR_Modern.ipynb)
 
 Modern GPUは、Google ColabのTesla T4を対象とした新しいGPUノートブックです。既存の [GPU/CPU統合版](../notebooks/Whisper_Cohere_Unified.ipynb) と [TPU専用版](../notebooks/KoeFlux_ASR_TPU.ipynb) は別のノートブックとして保持します。
 
 > [!NOTE]
-> これはプレビューの利用案内です。実際に動作を確認できたモデル・ランタイムとテスト結果は [QA記録](modern-qa.md) に掲載します。
+> T4でHaas FP16とCohere 2の実機推論を確認した版の利用案内です。実際に動作を確認できたモデル・ランタイムとテスト結果は [QA記録](modern-qa.md) に掲載します。
 
 ## 1. 開く前の準備
 
@@ -75,8 +75,8 @@ Modern GPU版は、推論のバックエンドごとに依存関係を必要に�
 
 [QA記録](modern-qa.md)
 
-独立・担当別のオフライン回帰試験：53/53合格（担当別41、独立12）、現代Notebookの形式・31設定・20モデル登録・7ソースの埋め込みハッシュを照合。合成音声65.25秒とFFmpeg実処理を検証しました。GPUモデルはモック中心です。
+独立・担当別のオフライン回帰試験：54/54合格（担当別42、独立12）、現代Notebookの形式・31設定・20モデル登録・7ソースの埋め込みハッシュを照合。合成音声65.25秒とFFmpeg実処理を検証しました。GPUモデルはモック中心です。
 
-Colab実機での新版の推論確認は未完了です。現在の既存版は置き換えていません。
+2026-12-30、T4の同一ランタイムでSHA-256照合済みの候補を実行し、Haas FP16とCohere 2の日本語推論、各4形式のDrive保存、出力内容を確認しました。
 
-上記結果に含まれないモデル・GPU・入力形式・Gemini・サービスの動作は確認済みと扱いません。従来GPU版を上書きせず、現行の20プリセット版とTPU版を維持するプレビューです。
+上記結果に含まれないモデル・GPU・入力形式・Gemini・サービスの動作は確認済みと扱いません。従来GPU版のURLをModern版へ更新しました。旧版はバイト単位で一致するアーカイブを維持し、TPU版は未変更です。

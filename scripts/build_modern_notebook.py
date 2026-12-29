@@ -191,6 +191,8 @@ def build():
         "nbformat":4,"nbformat_minor":5}
     DEST.parent.mkdir(parents=True,exist_ok=True)
     DEST.write_bytes((json.dumps(doc,ensure_ascii=False,indent=2)+"\n").encode("utf-8"))
+    # Maintain an exact compatibility alias at the existing notebook URL.
+    (DEST.parent / "Whisper_Cohere_Unified.ipynb").write_bytes(DEST.read_bytes())
     print("Built",DEST, "source SHA-256", sha(zipped), "notebook SHA-256",sha(DEST.read_bytes()))
 if __name__ == "__main__":
     build()

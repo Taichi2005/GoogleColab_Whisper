@@ -11,7 +11,7 @@ import unittest
 
 HERE=Path(__file__).resolve().parent
 FORM=(HERE.parent.parent/"src"/"koeflux_colab_ui"/"form.py").read_text(encoding="utf8")
-ORIGINAL=Path(os.environ.get("KOEFLUX_ORIGINAL_NOTEBOOK",str(HERE.parent.parent/"notebooks"/"Whisper_Cohere_Unified.ipynb")))
+ORIGINAL=Path(os.environ.get("KOEFLUX_ORIGINAL_NOTEBOOK",str(HERE.parent.parent/"notebooks"/"archive"/"Whisper_Cohere_Unified_legacy_2026.12.29.ipynb")))
 N=json.loads(ORIGINAL.read_text(encoding="utf8"))
 OLD=next("".join(c["source"]) for c in N["cells"] if "#@param" in "".join(c["source"]) and "model_preset =" in "".join(c["source"]))
 def param_map(source):

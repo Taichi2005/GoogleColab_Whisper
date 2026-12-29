@@ -13,7 +13,7 @@ def import_asr():
 asr=import_asr()
 
 def original_catalog():
-    nb=json.loads((BASE/'notebooks/Whisper_Cohere_Unified.ipynb').read_text(encoding='utf8'))
+    nb=json.loads((BASE/'notebooks/archive/Whisper_Cohere_Unified_legacy_2026.12.29.ipynb').read_text(encoding='utf8'))
     orig=''.join(nb['cells'][4]['source'])
     mod=types.ModuleType('legacy')
     with patch.dict(sys.modules,{'torch':types.ModuleType('torch'),'numpy':types.ModuleType('numpy')}):
