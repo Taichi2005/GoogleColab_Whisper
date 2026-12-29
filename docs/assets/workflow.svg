@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="758" viewBox="0 0 840 758" role="img" aria-labelledby="title desc">
+<title id="title">Unified transcription workflow</title>
+<desc id="desc">Choose Google Drive files or a video URL or playlist. Transcribe in Colab with the chosen model, default Haas FP16 with Haas INT8 (CPU opt-in). Export TXT, timed TXT, SRT and JSON. Optional Gemini processing only when explicitly enabled.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#11192f"/><stop offset="1" stop-color="#080e1d"/></linearGradient>
+  <linearGradient id="model" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#183e48"/><stop offset="1" stop-color="#152a40"/></linearGradient>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#5eead4"/></marker>
+</defs>
+<rect width="840" height="758" rx="24" fill="url(#bg)"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+  <rect x="36" y="34" width="7" height="20" rx="3.5" fill="#5eead4"/>
+  <text x="54" y="50" font-size="16" font-weight="700" letter-spacing="2.6" fill="#5eead4">UNIFIED NOTEBOOK  /  GOOGLE COLAB</text>
+  <text x="36" y="100" font-size="36" font-weight="700" fill="#f7faff">From audio to usable text</text>
+  <text x="36" y="135" font-size="21" fill="#c5d1e6">One notebook · flexible inputs · four export formats</text>
+  <g fill="#1a2941" stroke="#415575" stroke-width="1.5">
+    <rect x="36" y="161" width="374" height="102" rx="16"/>
+    <rect x="430" y="161" width="374" height="102" rx="16"/>
+  </g>
+  <g stroke="#5eead4" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M57 191h14l7 8h21v29H57Z"/><rect x="452" y="191" width="41" height="35" rx="7"/><path d="M467 200l13 9-13 9Z"/>
+  </g>
+  <g font-weight="700" fill="#f0f7ff" font-size="24"><text x="116" y="204">Google Drive</text><text x="510" y="204">Video URL</text></g>
+  <g fill="#becde2" font-size="19"><text x="116" y="232">Folder or single file</text><text x="510" y="232">Single or playlist</text></g>
+  <g fill="none" stroke="#5eead4" stroke-width="2.5" stroke-linejoin="round"><path d="M223 263v19h197"/><path d="M617 263v19H420v28" marker-end="url(#arrow)"/></g>
+  <rect x="36" y="315" width="768" height="126" rx="18" fill="url(#model)" stroke="#3d9f9a" stroke-width="1.5"/>
+  <g stroke="#5eead4" fill="none" stroke-width="2.5" stroke-linecap="round"><rect x="62" y="351" width="52" height="52" rx="10"/><path d="M72 376v-8m8 13v-19m8 26v-34m8 27v-20m8 15v-8"/></g>
+  <text x="138" y="347" font-size="15" font-weight="700" letter-spacing="1.8" fill="#5eead4">SELECTED ASR MODEL</text>
+  <text x="138" y="378" font-size="26" font-weight="700" fill="#f7faff">Haas FP16 by default</text>
+  <text x="138" y="409" font-size="20" fill="#bfd7e9">Haas INT8 (CPU opt-in) · Cohere and Whisper options</text>
+  <path d="M420 441v31" stroke="#5eead4" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="36" y="503" font-size="16" font-weight="700" letter-spacing="2.2" fill="#91fae9">EXPORT FILES</text>
+  <rect x="36" y="521" width="183" height="90" rx="12" fill="#1a2941" stroke="#415575"/><text x="127.5" y="555" font-size="22" fill="#f7faff" font-weight="700" text-anchor="middle">TXT</text><text x="127.5" y="582" font-size="18" fill="#bfd0e4" text-anchor="middle">Plain text</text><rect x="231" y="521" width="183" height="90" rx="12" fill="#1a2941" stroke="#415575"/><text x="322.5" y="555" font-size="22" fill="#f7faff" font-weight="700" text-anchor="middle">Timed TXT</text><text x="322.5" y="582" font-size="18" fill="#bfd0e4" text-anchor="middle">Time ranges</text><rect x="426" y="521" width="183" height="90" rx="12" fill="#1a2941" stroke="#415575"/><text x="517.5" y="555" font-size="22" fill="#f7faff" font-weight="700" text-anchor="middle">SRT</text><text x="517.5" y="582" font-size="18" fill="#bfd0e4" text-anchor="middle">Subtitles</text><rect x="621" y="521" width="183" height="90" rx="12" fill="#1a2941" stroke="#415575"/><text x="712.5" y="555" font-size="22" fill="#f7faff" font-weight="700" text-anchor="middle">JSON</text><text x="712.5" y="582" font-size="18" fill="#bfd0e4" text-anchor="middle">Run metadata</text>
+  <path d="M420 611v25" stroke="#889abd" stroke-width="2" stroke-dasharray="5 5"/>
+  <rect x="36" y="639" width="768" height="84" rx="14" fill="#202940" stroke="#7c8bae" stroke-dasharray="5 5"/>
+  <path d="M65 659l5 15 15 5-15 5-5 15-5-15-15-5 15-5Z" fill="#b1bdff"/>
+  <text x="105" y="672" font-size="23" font-weight="700" fill="#eef0ff">Optional Gemini processing</text>
+  <text x="105" y="699" font-size="19" fill="#c8d1e4">Only when explicitly enabled · external API</text>
+</g></svg>
