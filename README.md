@@ -12,7 +12,7 @@ Haas・Cohere・Whisper などGPU/CPU 20の選択肢と、TPU専用7の選択肢
 [![Latest release](https://img.shields.io/github/v/release/Taichi2005/koeflux-asr?display_name=tag&include_prereleases&style=flat)](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-tpu-2026.12.29-r2)
 [![MIT](https://img.shields.io/github/license/Taichi2005/koeflux-asr?style=flat)](LICENSE)
 
-[English](#overview-english) · [ランタイム選択](#無料ランタイムの選び方) · [TPU専用版](#tpu専用版) · [クイックスタート](#クイックスタート) · [モデル選択](#モデル選択) · [機能一覧](#機能一覧) · [検証結果](#検証結果) · [過去のノートブック](#過去のノートブック)
+[English](#overview-english) · [Modern GPU Preview](#modern-gpu-editionプレビュー) · [ランタイム選択](#無料ランタイムの選び方) · [TPU専用版](#tpu専用版) · [クイックスタート](#クイックスタート) · [モデル選択](#モデル選択) · [機能一覧](#機能一覧) · [検証結果](#検証結果) · [過去のノートブック](#過去のノートブック)
 
 </div>
 
@@ -35,6 +35,37 @@ KoeFlux ASR（旧 GoogleColab_Whisper）は、**Haas-ja v1.5 ONNX FP16** を標�
 | Haas FP16 を初期選択。合計20種類のモデル・実行方式を選択可能。 | 4つの入力モード、4つの出力形式、任意の Gemini 処理を統合。 | 従来の Google Drive フォルダとノートブックを維持。入力ファイルは変更しない。 |
 
 **[GPU版を開く ↗](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)** · **[TPU版を開く ↗](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/KoeFlux_ASR_TPU.ipynb)** · [GPU版リリース](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-2026.12.29) · [TPU版リリース](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-tpu-2026.12.29-r2)
+
+## Modern GPU Edition（プレビュー）
+
+<img src="docs/assets/modern-hero.svg" alt="KoeFlux ASR Modern GPU Edition — T4向け日本語文字起こし・独立した実行環境" width="100%">
+
+[![Open Modern in Colab](https://img.shields.io/badge/Colab-Modern%20GPU%20Preview-41b9a6?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/KoeFlux_ASR_Modern.ipynb)
+[![Stable GPU / CPU](https://img.shields.io/badge/Colab-GPU%20%2F%20CPU-1e8e3e?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)
+[![TPU Edition](https://img.shields.io/badge/Colab-TPU-5367e8?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/KoeFlux_ASR_TPU.ipynb)
+
+既存GPU/CPU版を維持しつつ、**Google Colab T4に合わせた新しいGPU版**を設計しました。日本語認識を重視したHaas-ja v1.5 ONNX FP16を初期選択とし、既存の20モデル／実行方式を引き継ぐプレビューです。
+
+|  | 既存GPU/CPU版 | Modern GPU Preview | TPU専用版 |
+| :--- | :--- | :--- | :--- |
+| 主な環境 | CUDA GPU / 一部CPU | CUDA GPU（T4対象） | TPU v5e-1 / v6e-1 |
+| モデル選択 | 20プリセット | 既存20選択肢を維持 | 7プリセット |
+| 初期選択 | Haas FP16 | Haas FP16 | Granite TurboCTC TPU |
+| 用途 | 現行の利用環境 | 新しい構成・依存関係の分離 | TPU専用 |
+| 検証状況 | 既存の実測・QA記録 | 53件オフラインQA合格・実機確認は未完了 | 既存TPUリリース記録 |
+
+### Modern GPUの特色
+
+- T4での実行を対象にしたCUDA実演算チェック。GPU要件を満たさない場合は停止します。
+- モデルの依存関係を必要に応じてバックエンド別のワーカー環境に隔離し、Colabの基盤Python環境を変更しない構成。
+- 上から実行する新しいColab Form、再現性を高める独立パッケージと自己完結型ノートブック。
+- 既存のDrive階層・入力・出力設定、任意のGemini処理（初期値は無効）を維持する設計。
+- 意図しないCPUへの自動切替を避け、CPU対応プリセットは明示許可した場合のみ利用。
+
+[Modern GPUの利用ガイド](docs/modern-colab-guide.md)
+
+> [!NOTE]
+> Modern GPU版は別ファイルでのプレビューです。従来のGPU/CPU版やTPU版を置き換えるものではありません。実機推論は未確認のため現行版を維持しています。従来版のT4・CPU試験と今回の実測を混同しません。
 
 ## 無料ランタイムの選び方
 
