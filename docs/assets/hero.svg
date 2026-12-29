@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
   <title id="title">Colab Whisper — Japanese-first transcription, reimagined</title>
-  <desc id="desc">Seven selectable speech recognition models with Haas FP16 as the Japanese-first default. Audio becomes a readable transcript, subtitles and structured output.</desc>
+  <desc id="desc">Twenty selectable speech recognition models and runtime variants with Haas FP16 as the Japanese-first default. Audio becomes a readable transcript, subtitles and structured output.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101629"/><stop offset=".58" stop-color="#172540"/><stop offset="1" stop-color="#0a2530"/></linearGradient>
     <radialGradient id="glow"><stop stop-color="#36c9b2" stop-opacity=".19"/><stop offset="1" stop-color="#36c9b2" stop-opacity="0"/></radialGradient>
@@ -27,7 +27,7 @@
       <rect width="198" height="43" rx="21" fill="#81e2cd"/>
       <text x="99" y="27" fill="#102a32" text-anchor="middle" font-size="15">HAAS FP16 · DEFAULT</text>
       <rect x="210" width="145" height="43" rx="21" fill="#243a54" stroke="#607995"/>
-      <text x="282.5" y="27" fill="#e5eef9" text-anchor="middle" font-size="13.5">7 MODEL CHOICES</text>
+      <text x="282.5" y="27" fill="#e5eef9" text-anchor="middle" font-size="13.5">20 MODEL CHOICES</text>
       <rect x="367" width="123" height="43" rx="21" fill="#243a54" stroke="#607995"/>
       <text x="428.5" y="27" fill="#e5eef9" text-anchor="middle" font-size="15">GPU READY</text>
     </g>

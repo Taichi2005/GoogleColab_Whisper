@@ -8,7 +8,7 @@
 日本語に強いモデルを、ひとつの Google Colab ノートブックから。
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Taichi2005/GoogleColab_Whisper/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)
-[![Latest release](https://img.shields.io/github/v/release/Taichi2005/GoogleColab_Whisper?display_name=tag&include_prereleases&style=flat)](https://github.com/Taichi2005/GoogleColab_Whisper/releases/tag/unified-haas-2026.12.29)
+[![Latest release](https://img.shields.io/github/v/release/Taichi2005/GoogleColab_Whisper?display_name=tag&include_prereleases&style=flat)](https://github.com/Taichi2005/GoogleColab_Whisper/releases/tag/unified-speed-2026.12.29)
 [![MIT](https://img.shields.io/github/license/Taichi2005/GoogleColab_Whisper?style=flat)](LICENSE)
 
 [クイックスタート](#クイックスタート) · [モデル選択](#モデル選択) · [機能一覧](#機能一覧) · [検証結果](#検証結果) · [過去のノートブック](#過去のノートブック)
@@ -23,9 +23,9 @@
 
 | 日本語精度重視 | 一つの操作画面 | 既存データとの互換性 |
 | :--- | :--- | :--- |
-| Haas FP16 を初期選択。公式 ONNX INT8 や従来の Cohere・Whisper 系も選択可能。 | 4つの入力モード、4つの出力形式、任意の Gemini 処理を統合。 | 従来の Google Drive フォルダとノートブックを維持。入力ファイルは変更しない。 |
+| Haas FP16 を初期選択。合計20種類のモデル・実行方式を選択可能。 | 4つの入力モード、4つの出力形式、任意の Gemini 処理を統合。 | 従来の Google Drive フォルダとノートブックを維持。入力ファイルは変更しない。 |
 
-**[最新版をすぐ開く ↗](https://colab.research.google.com/github/Taichi2005/GoogleColab_Whisper/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)** 　·　 [ダウンロード・更新履歴 ↗](https://github.com/Taichi2005/GoogleColab_Whisper/releases/tag/unified-haas-2026.12.29)
+**[最新版をすぐ開く ↗](https://colab.research.google.com/github/Taichi2005/GoogleColab_Whisper/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)** 　·　 [ダウンロード・更新履歴 ↗](https://github.com/Taichi2005/GoogleColab_Whisper/releases/tag/unified-speed-2026.12.29)
 
 ## クイックスタート
 
@@ -56,6 +56,8 @@ MyDrive/
 元の音声・動画を編集することはありません。既存出力は標準設定では上書きせず、複数ファイルの処理時も個別のエラーを確認できます。
 
 ## モデル選択
+
+### 従来7種類の比較（参考）
 
 <img src="docs/assets/model-comparison.svg" alt="Haas-ja 開発元報告の asr-ja-bench v2 CER: 原版5.11%、ONNX FP16 5.12%、ONNX INT8 5.13%、Cohere Transcribe 2 5.84%、Whisper large-v3 7.12%、Kotoba-v2 7.93%、Cohere Transcribe 2.0 nano 8.12%、Whisper large-v3-turbo 8.79%。CERは低いほど良い" width="100%">
 
@@ -90,6 +92,60 @@ MyDrive/
 > [!IMPORTANT]
 > Haas は日本語専用です。FP16（`haas-ja-v1.5`）は CUDA GPU 専用で、CPU へ自動切り替えしません。INT8（`haas-ja-v1.5-int8`）は CPU 専用で、CPU 利用を明示的に許可してください。Haas は最大30秒の認識区間の実際の境界から時間情報を生成するため、単語単位の精密なアラインメントではありません。
 
+### 新しい高速・軽量プリセット（13種類）
+
+従来の7種類に加え、合計20種類のモデル・実行方式から選べるようになりました。標準の Haas FP16 は維持。追加モデルは静的・モック検証済みで、Kanaria Q4_KのLinux CPU直接推論も確認しました。Colab実機推論は未確認です。
+
+<details open>
+<summary>モデル・実行方式・使用条件</summary>
+
+| プリセット | 特徴・実行方式 | モデルライセンス |
+| :--- | :--- | :--- |
+| `haas-ja-v1.5-q6k` | Haas GGUF Q6_K、約536 MB | [Apache-2.0](https://huggingface.co/sakasegawa/Haas-ja-v1.5-GGUF) |
+| `klab-asr-v1.0-f16` | 日本語、GGUF F16、句読点なし | [CC BY-NC 4.0・非商用研究のみ](https://huggingface.co/TUT-SLP-lab/KLab-ASR-v1.0) |
+| `klab-asr-v1.0-q4k` | KLab 量子化版、speech.cpp | [CC BY-NC 4.0・非商用研究のみ](https://huggingface.co/sakasegawa/KLab-ASR-v1.0-GGUF) |
+| `kanaria-v1.0-q4k` | 日本語262M、量子化GGUF | [Apache-2.0 / 上流MIT部分](https://huggingface.co/sakasegawa/kanaria-GGUF) |
+| `kanaria-v1.0-q8` | Kanaria GGUF Q8_0 | [Apache-2.0 / 上流MIT部分](https://huggingface.co/Parakeet-Inc/kanaria) |
+| `kitsune-p0.3b` | 309M CTC、日本語 | [CC BY-NC 4.0](https://huggingface.co/Multy123/kitsune-transcribe-p0.3b-ja) |
+| `kitsune-p0.1b` | 98M CTC、さらに軽量 | [CC BY-NC 4.0](https://huggingface.co/Multy123/kitsune-transcribe-p0.1b-ja) |
+| `kitsune-p0.05b` | 52M CTC、軽さ優先 | [CC BY-NC 4.0](https://huggingface.co/Multy123/kitsune-transcribe-p0.05b-ja) |
+| `kitsune-t0.6b` | 617M encoder-decoder | [CC BY-NC 4.0](https://huggingface.co/Multy123/kitsune-transcribe-t0.6b-ja) |
+| `granite-turboctc` | 470M CTC、日本語を含む7言語 | [Apache-2.0](https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc) |
+| `parakeet-ja` | NVIDIA 日本語 TDT-CTC、NeMoワーカー | [CC BY 4.0](https://huggingface.co/nvidia/parakeet-tdt_ctc-0.6b-ja) |
+| `parakeet-ja-dialogue` | DeNA 日本語対話向け、NeMoワーカー | [CC BY 4.0](https://huggingface.co/dena-ai/parakeet-tdt_ctc-0.6b-ja-dialogue) |
+| `haas-ja-v1.5-fast-experimental` | Haas Native Fast 実験的・T4非対応 | [Apache-2.0](https://huggingface.co/third-intelligence/Haas-ja-v1.5) |
+
+</details>
+
+> [!IMPORTANT]
+> 追加モデルは録音済み音声用です。タイムスタンプは認識区間単位であり、単語単位ではありません。細かな時刻情報にはCohere 2を使用してください。KLabは非商用研究用途に限られ、Kitsuneは非商用利用に限られます。各モデルの利用条件を守ってください。
+
+- **GGUF / speech.cpp:** Vulkanデバイスを確認するか、CPUを明示的に許可・選択。CPUへの自動切替なし。
+- **Kitsune:** T4ではFP32、対応GPUではネイティブBF16。小型モデルは認識精度とのトレードオフがあります。
+- **Granite / Parakeet:** 録音済み入力用。Parakeetは別のNeMoワーカーを使用。
+- **Haas Native Fast（実験的）:** 明示opt-in、SM80以上、ネイティブBF16、Linux、Python3.13、uv、NVIDIAドライバー580以上が必要。T4では拒否され、自動ONNX切替は行いません。
+- **未実装:** Nemotron 3.5 ASR Streaming のParakeet Inc.日本語版とDeNA日本語対話版は含めていません。DeNAの`parakeet-ja-dialogue`は別モデルで、ライブマイク機能ではありません。
+
+<details>
+<summary>開発元報告の速度・精度（参考値、Colab実測と別）</summary>
+
+- [Haas Native Fast](https://huggingface.co/third-intelligence/Haas-ja-v1.5): H200、batch 512で23,217 RTFx。GPU世代・ウォームアップに依存。
+- [Haas GGUF Q6_K](https://huggingface.co/sakasegawa/Haas-ja-v1.5-GGUF): L40S/Vulkan、asr-ja-bench v1.1でstrict CER 5.18%。上図v2.0と別条件。
+- [KLab ASR](https://huggingface.co/TUT-SLP-lab/KLab-ASR-v1.0): RTX6000 Ada BF16ネイティブ推論5,376 RTFx、v1.1 strict CER 6.07%。GGUF実測ではない。
+- [Kanaria](https://huggingface.co/Parakeet-Inc/kanaria): 開発元CPU測定はi9-12900KのP-core4個、sherpa-onnx 2.0.3。
+- [Kitsune開発元比較](https://huggingface.co/Multy123/kitsune-transcribe-ja): RTX5090 BF16、最大400秒のバッチ、研究途中チェックポイントの速度測定。M4 CERは4データセット平均で別指標。
+
+| Kitsune | M4 CER | RTFx（RTX5090・バッチ） |
+| :--- | ---: | ---: |
+| T-0.6B | 9.42% | 763 |
+| P-0.3B | 9.73% | 5,848 |
+| P-0.1B | 11.45% | 9,544 |
+| P-0.05B | 16.35% | 11,800 |
+
+RTFxは音声長を推論時間で割った倍率で、個別ファイルの待ち時間とは異なります。条件が異なる報告値は直接ランキングしません。
+
+</details>
+
 ## 機能一覧
 
 ### 入力方法
@@ -120,9 +176,14 @@ MyDrive/
 
 ## 検証結果
 
-最新版について、**独立 QA と Colab 実機 GPU 検証の両方を実施**しています。
+### 今回の拡張版の直接ワーカー実測
 
-| 完成版ノートブック / Tesla T4 | 結果 |
+固定した speech.cpp v0.20.3 と Kanaria Q4_K のモデル・バイナリSHAを照合し、Linux CPUで[公開日本語音声サンプル](https://huggingface.co/datasets/japanese-asr/ja_asr.common_voice_8_0/resolve/main/sample.flac) 6.984秒を使って直接推論を確認しました。worker protocol 4のCPU準備成功、モデルロード6.866秒、CPU 2スレッドで認識4.429秒、日本語出力、正常終了（exit 0）。これはワーカー単体のスモークテストであり、Colabでの統合Notebook全セル実行、認識精度の評価、または一般的な速度ベンチマークではありません。
+
+
+今回の追加13プリセットは静的検証・モック検証済みですが、Colab実機推論は未確認です。以下は**前版（Haas対応版）**の独立QA・Colab実機GPU検証記録です。
+
+| 前版 Haas ノートブック / Tesla T4 | 結果 |
 | :--- | ---: |
 | テスト音声（合成日本語） | 16.15 秒 |
 | モデル準備（キャッシュ済み） | 11.91 秒 |
@@ -131,23 +192,23 @@ MyDrive/
 | Drive 保存と再読み込み | TXT・時刻付き TXT・SRT・JSON |
 | 独立 QA | 既存機能 11/11、Haas 固有4件、実ファイル回帰 合格 |
 
-2026-12-29、GitHub 上の [検証対象コミット](https://github.com/Taichi2005/GoogleColab_Whisper/commit/2f4fe78d0be995da54999827ff148edabdf92250) のノートブックを SHA-256 照合し、Colab Tesla T4 で全コードセルを実行しました。標準 Haas FP16 のまま単体入力と全形式出力のみ変更しています。エンコーダーは CUDA、公式ネイティブデコーダーは CPU で処理されました。
+2026-12-29、前版の GitHub 上の [検証対象コミット](https://github.com/Taichi2005/GoogleColab_Whisper/commit/2f4fe78d0be995da54999827ff148edabdf92250) のノートブックを SHA-256 照合し、Colab Tesla T4 で全コードセルを実行しました。標準 Haas FP16 のまま単体入力と全形式出力のみ変更しています。エンコーダーは CUDA、公式ネイティブデコーダーは CPU で処理されました。
 
 <details>
 <summary>詳細な実測結果と再現性情報</summary>
 
-- 配布 Notebook SHA-256: `1edc1d7d72435d376c52ebd10c2874b8b31ecf33f269a96309fd63eec1ff52d3`
+- 前版 Notebook SHA-256: `1edc1d7d72435d376c52ebd10c2874b8b31ecf33f269a96309fd63eec1ff52d3`
 - Drive から再読み込み：TXT 217 B、時刻付き TXT 247 B、SRT 249 B（実音声区間 0–16.154 秒の1クリップ）、JSON 844 B。期待内容と意味上の一致を確認。
 - 先行する公式モデル単体検証：CUDA 13・ONNX Runtime GPU 1.32、キャッシュ済み準備3.12秒、直接推論0.527秒。初回に Hugging Face シンボリックリンクのパス解決で失敗しましたが、ファイル実体化処理の修正後に成功しました。直接推論でファイル保存は行っていません。
 - 前版の Cohere 統合版：同日 T4 で合成日本語音声16.2秒、キャッシュ済み準備17.47秒、認識・保存2.94秒、4形式の Drive 保存を確認。独立 QA 11/11、入力収集回帰6/6 合格。
 - Cohere 独立版の先行試験：同じ長さの合成音声を4.66秒、初回モデル準備53.19秒（別計測）で処理し、TXT/SRT の Drive 保存を確認。
 
-[最新版のリリース詳細](https://github.com/Taichi2005/GoogleColab_Whisper/releases/tag/unified-haas-2026.12.29) · [前版の検証記録](https://github.com/Taichi2005/GoogleColab_Whisper/releases/tag/unified-2026.12.29)
+[前版 Haas のリリース詳細](https://github.com/Taichi2005/GoogleColab_Whisper/releases/tag/unified-haas-2026.12.29) · [さらに前の統合版検証記録](https://github.com/Taichi2005/GoogleColab_Whisper/releases/tag/unified-2026.12.29)
 
 </details>
 
 > [!NOTE]
-> 短い合成音声1件の実測です。一般的な認識速度・すべてのモデルの速度比較・実際の利用環境での処理時間を保証するものではありません。URL、Gemini、他モデルの最新 Colab 実機検証はこの計測には含まれていません。
+> 前版の短い合成音声1件の実測です。一般的な認識速度・すべてのモデルの速度比較・実際の利用環境での処理時間を保証するものではありません。URL、Gemini、他モデルの最新 Colab 実機検証はこの計測には含まれていません。
 
 ## 知っておきたいこと
 
@@ -199,7 +260,7 @@ MyDrive/
 
 </details>
 
-ソースコードは [MIT License](LICENSE)。モデル・外部ライブラリには各提供元のライセンスが適用されます。モデルの重み・API キー・利用者の音声はリリースに同梱しません。
+ソースコードは [MIT License](LICENSE)。KLab / Kitsune は CC BY-NC 4.0（KLabは非商用研究用途のみ、Kitsuneは非商用利用のみ）、Kanaria は上流MITの帰属、Parakeet はCC BY 4.0の帰属条件に従ってください。モデル・外部ライブラリには各提供元のライセンスが適用されます。モデルの重み・API キー・利用者の音声はリリースに同梱しません。
 
 [Issues](https://github.com/Taichi2005/GoogleColab_Whisper/issues) に不具合を報告する際は、再現手順、ノートブック名、ランタイム・GPU、エラーメッセージを記載してください。API キーや個人情報、機密の文字起こし結果は掲載しないでください。
 
