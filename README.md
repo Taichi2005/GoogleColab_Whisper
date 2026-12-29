@@ -1,76 +1,109 @@
 <div align="center">
 
-# 🎙️ GoogleColab Whisper
+# GoogleColab Whisper
 
-**日本語を、もっと正確に。音声・動画から文字起こしへ。**
+**音声・動画の文字起こしを、ひとつのノートブックで。**
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Taichi2005/GoogleColab_Whisper/blob/main/notebooks/Cohere_Transcribe_2_Japanese.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Taichi2005/GoogleColab_Whisper/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)
 [![Release](https://img.shields.io/github/v/release/Taichi2005/GoogleColab_Whisper?display_name=tag&include_prereleases)](https://github.com/Taichi2005/GoogleColab_Whisper/releases)
-[![License](https://img.shields.io/github/license/Taichi2005/GoogleColab_Whisper)](LICENSE)
+[![MIT License](https://img.shields.io/github/license/Taichi2005/GoogleColab_Whisper)](LICENSE)
 
-**Google Colab · Japanese-first ASR · Google Drive · TXT / SRT**
+**Cohere Transcribe 2 ｜ Whisper ｜ Google Drive ｜ TXT / SRT ｜ Gemini（任意）**
 
-[最新版を開く](https://colab.research.google.com/github/Taichi2005/GoogleColab_Whisper/blob/main/notebooks/Cohere_Transcribe_2_Japanese.ipynb) · [リリース一覧](https://github.com/Taichi2005/GoogleColab_Whisper/releases) · [既存Notebook](notebooks/)
+[統合版を開く](https://colab.research.google.com/github/Taichi2005/GoogleColab_Whisper/blob/main/notebooks/Whisper_Cohere_Unified.ipynb) · [リリース](https://github.com/Taichi2005/GoogleColab_Whisper/releases) · [既存ノートブック](#既存ノートブック)
 
 </div>
 
 ---
 
-## 最新版｜Cohere Transcribe 2 Japanese
+## 最新版｜Whisper × Cohere Unified
 
-2026年12月、Whisperシリーズに加えて日本語の認識精度を優先した新世代の文字起こしノートブックを追加しました。Cohere Labs の **Cohere Transcribe 2（2B）** をColab内で実行し、デフォルトで日本語を明示指定します。文字起こし本体にCohereのAPIキーは不要です。
+従来の用途別ノートブックをひとつにまとめた統合版です。日本語の認識精度を重視した **Cohere Transcribe 2（2B）** を標準に、必要に応じて高速・軽量モデルや Whisper 系へ切り替えられます。
 
-| 機能 | 概要 |
+### 使いたい機能を選ぶだけ
+
+| 何を文字起こしする？ | 入力モード |
 | :--- | :--- |
-| 🇯🇵 日本語優先 | `CohereLabs/cohere-transcribe-2.0`、言語 `ja` |
-| 📂 一括処理 | Google Drive上の音声・動画ファイル、FFmpegによる音声抽出 |
-| ⏱️ タイムスタンプ | モデルのアラインメントを利用した字幕用SRT、日本語の時刻はトークン単位 |
-| 📝 保存 | TXT・SRT出力、Google Driveに保存 |
-| ✨ AI後処理 | オプションのGemini（要約・SRT翻訳・カスタム）、初期状態では無効 |
-| 🛡️ 元ファイル保全 | 入力音声・動画を編集せず、ファイルごとに処理結果とエラーを確認 |
+| Google Drive の音声・動画をまとめて | Drive 一括 |
+| 特定の音声・動画だけ | Drive 単体（ファイル名指定） |
+| 動画・音声の URL | 単一 URL |
+| 複数の動画を順番に | プレイリスト |
 
-### 日本語認識精度を優先したモデル選定
+同じ処理画面で、モデル・言語・字幕・AI後処理を選択できます。認識モデルは Colab のランタイムで動作し、Cohere API キーは不要です。Gemini を明示的に有効化した場合のみ、文字起こし結果が Gemini API に送信されます。
 
-| モデル（公開重み） | 日本語FLEURS CER ↓ |
-| :--- | ---: |
-| **Cohere Transcribe 2（2B）** | **2.28%** |
-| Cohere Transcribe 2 Nano | 4.17% |
-| Whisper large-v3-turbo | 4.27% |
-| Whisper large-v3 | 4.61% |
-| Qwen3-ASR 1.7B | 5.28% |
+## クイックスタート
 
-出典：[Cohere Transcribe 2 論文・Table 2](https://arxiv.org/html/2612.19230v1) / [公式モデルカード](https://huggingface.co/CohereLabs/cohere-transcribe-2.0)。CERは文字誤り率で低いほど良好。この評価の比較対象の公開重みモデルでは最良の結果です。同評価の商用API Qwen3.1 ASR Flash は0.89%とさらに低いCERですが、今回の選定はColab上で無料の公開重みを用いて実行できるモデルが対象です。会議・方言・雑音環境など全用途での最高精度を保証するものではありません。Colabの性能・利用可否もGPU割り当てや音声により異なります。
+1. [統合版を Colab で開く](https://colab.research.google.com/github/Taichi2005/GoogleColab_Whisper/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)。
+2. GPU ランタイムを選択し、環境構築・Driveマウントのセルを実行します。
+3. 入力モードを選択。Drive なら音声・動画ファイルを入力フォルダに置き、URL なら対象の URL を指定します。
+4. モデル・出力形式を確認して文字起こしを実行。（日本語高精度モデル・TXTとSRT・標準設定で利用できます）
+5. 実行ログと保存された出力を確認します。
 
-> [!NOTE]
-> 2026-12-29：Colab Tesla T4で日本語合成音声16.2秒を4.66秒で推論し、TXT・SRTのDrive保存を確認しました（初回モデル取得・読み込み53.19秒は別）。初回プレリリースとして、長時間実音声・Gemini実APIは未検証です。
-
-## 使い方
-
-1. [新NotebookをColabで開く](https://colab.research.google.com/github/Taichi2005/GoogleColab_Whisper/blob/main/notebooks/Cohere_Transcribe_2_Japanese.ipynb)。
-2. ランタイムのタイプをGPUに設定し、最初の環境構築セルを実行します。Python 3.11以上が必要です。初回は約4.3GBのモデルを取得します。
-3. Google Driveのマウントを許可し、設定欄の入力・出力フォルダ、出力形式を確認します。
-4. 入力フォルダへ音声または動画を置き、文字起こしを実行。完了したファイルは出力フォルダに保存されます。
-
-既定のDriveフォルダ：
+既定の Google Drive フォルダ（従来版と共通）：
 
 ```text
 MyDrive/Colab/Whisper_Transcripts/
-├── input_audio/          # 入力
-├── output_transcripts/   # 文字起こし
-└── gemini_outputs/       # 任意のAI後処理
+├── input_audio/          # 音声・動画ファイル
+├── output_transcripts/   # TXT / SRT
+└── gemini_outputs/       # 任意の AI 後処理
 ```
 
+元の音声・動画ファイルは編集しません。既存結果は標準設定で上書きしません。複数ファイルの処理中に問題が起きた場合は個別ファイルのエラーを確認できます。
+
 > [!TIP]
-> T4などのGPUを推奨します。Colabの無料GPUは確約されません。メモリ不足の場合はランタイムを再起動し、長時間音声の分割設定を見直してください。
+> Colab で GPU を選択し、日本語中心なら標準モデルから使い始めてください。GPU メモリ不足の場合は分割秒数やモデルを見直します。初回はモデル取得が必要で、無料ランタイムでの GPU 割当・利用時間は保証されません。
 
-> [!IMPORTANT]
-> Gemini後処理を使う場合のみ、Colabのシークレットに `GEMINI_API_KEY` を設定し、そのNotebookからのアクセスを許可してください。文字起こし結果がGeminiへ送られます。機密音声では送信前に確認してください。APIキーをコード上に直書きしないでください。
+## モデルの選び方
 
-## ノートブックを選ぶ
+| モデル | 向いている使い方 | 公式論文の日本語 FLEURS CER ↓ |
+| :--- | :--- | ---: |
+| **Cohere Transcribe 2（2B）** | 日本語の認識精度を優先（標準） | **2.28%** |
+| Cohere Transcribe 2 Nano | 軽量・速度重視 | 4.17% |
+| Whisper large-v3-turbo | Whisper 系の高速モデル | 4.27% |
+| Whisper large-v3 | Whisper 系の高精度モデル | 4.61% |
+| Kotoba-Whisper v2.0 | 日本語向け Whisper 系 | — |
+
+出典：[Cohere Transcribe 2 論文・Table 2](https://arxiv.org/html/2612.19230v1) / [公式モデルカード](https://huggingface.co/CohereLabs/cohere-transcribe-2.0)。CER は文字誤り率で低いほど良好。上記は論文の比較結果であり、本統合版で同一条件のベンチマークを実施した結果ではありません。方言、講義、会議、騒音下など、全用途での認識精度を保証するものではありません。モデルや言語によって扱える設定は異なります。
+
+### 標準設定と詳細設定
+
+初期値は Cohere Transcribe 2（2B）、日本語、精度自動選択、60秒分割です。TXTとSRTを保存し、既存出力は保護します。Gemini・VAD・URL音声の保管は初期無効です。プレイリストは初期設定で最大50件を処理します。必要に応じて設定を調整してください。
+
+| 項目 | 説明 |
+| :--- | :--- |
+| 言語 | 日本語を標準に、モデルが対応する言語または自動検出を利用 |
+| 精度・量子化 | 対応するモデルと GPU に合う計算精度を選択 |
+| 分割秒数 | 長時間音声のメモリ負荷を調整 |
+| VAD・無音区間・ビーム幅 | バックエンドが対応する場合に利用（Cohere と faster-whisper は実装が異なります） |
+| 出力 | プレーン TXT、時刻付き TXT、SRT、複数形式 |
+| AI 後処理 | Gemini による要約、字幕翻訳、カスタム処理（初期無効） |
+
+Cohere の日本語タイムスタンプはトークン単位のモデル推定に基づく字幕であり、音素レベルの厳密な時刻や話者分離を保証しません。Whisper の VAD・量子化・ビーム設定を Cohere にそのまま適用することはできません。
+
+## URL と Gemini の注意事項
+
+- URL 処理は権利者の許可があり、利用規約上取得可能なコンテンツだけを対象としてください。
+- URL の取得可否はサービス側の仕様、アクセス制限、Colab の実行環境に依存します。認証・アクセス制限の回避機能ではありません。
+- Gemini を利用する場合のみ、Colab のシークレットに `GEMINI_API_KEY` を登録し、ノートブックからのアクセスを許可してください。秘密鍵を直接セルに書かないでください。
+- Gemini への送信前に機密情報の有無を確認してください。API の利用条件や料金は契約によって異なります。SRT 翻訳では字幕番号・時刻の整合性を検査します。
+
+## 検証状況
+
+独立QA 11/11合格、入力処理回帰 6/6合格。Notebookスキーマ・全コードセルの構文、実FFmpegで12秒音声の192,000サンプル保持、4入力モード、再処理保護、SRT整合性・各APIのモックを検証しました。統合版の実GPU・外部URL・Gemini実APIは未検証です。
+
+> [!NOTE]
+> 統合版は初回プレリリースです。ソースモードや出力設定ごとの実環境検証状況はリリースノートを参照してください。GPU・URL・Gemini の動作がすべての環境で確認されたわけではありません。
+
+参考：先行公開した独立版 Cohere Transcribe 2 Japanese では、2026-12-29 に Colab Tesla T4 で日本語合成音声 16.2 秒を 4.66 秒で推論し、TXT／SRT の Drive 保存を確認しました（初回モデル取得・読み込み 53.19 秒は別）。この数値は独立版の実測であり、統合版の速度を保証するものではありません。
+
+## 既存ノートブック
+
+旧版を含め、すべての既存 Notebook は維持しています。従来の使い方が必要な場合はそのまま利用できます。
 
 | Notebook | 用途 |
 | :--- | :--- |
-| [Cohere Transcribe 2 Japanese（NEW）](notebooks/Cohere_Transcribe_2_Japanese.ipynb) | 日本語認識精度優先、Drive一括処理 |
+| [Whisper × Cohere Unified（統合版）](notebooks/Whisper_Cohere_Unified.ipynb) | 4つの入力モード、モデル選択、TXT/SRT、Gemini |
+| [Cohere Transcribe 2 Japanese（独立版）](notebooks/Cohere_Transcribe_2_Japanese.ipynb) | 日本語認識精度優先、Drive一括処理 |
 | [【完成版】高性能文字起こし実行スクリプト_(モデル・量子化_選択肢追加版)](notebooks/%E3%80%90%E5%AE%8C%E6%88%90%E7%89%88%E3%80%91%E9%AB%98%E6%80%A7%E8%83%BD%E6%96%87%E5%AD%97%E8%B5%B7%E3%81%93%E3%81%97%E5%AE%9F%E8%A1%8C%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88_%28%E3%83%A2%E3%83%87%E3%83%AB%E3%83%BB%E9%87%8F%E5%AD%90%E5%8C%96_%E9%81%B8%E6%8A%9E%E8%82%A2%E8%BF%BD%E5%8A%A0%E7%89%88%29.ipynb) | Whisper系モデル・量子化選択、Drive一括処理 |
 | [【完成版】動画URLから高精度文字起こし＆Gemini処理実行（プレイリスト対応版）](notebooks/%E3%80%90%E5%AE%8C%E6%88%90%E7%89%88%E3%80%91%E5%8B%95%E7%94%BBURL%E3%81%8B%E3%82%89%E9%AB%98%E7%B2%BE%E5%BA%A6%E6%96%87%E5%AD%97%E8%B5%B7%E3%81%93%E3%81%97%EF%BC%86Gemini%E5%87%A6%E7%90%86%E5%AE%9F%E8%A1%8C%EF%BC%88%E3%83%97%E3%83%AC%E3%82%A4%E3%83%AA%E3%82%B9%E3%83%88%E5%AF%BE%E5%BF%9C%E7%89%88%EF%BC%89.ipynb) | YouTube動画・プレイリスト |
 | [【安定版】動画URLから高精度文字起こし実行スクリプト](notebooks/%E3%80%90%E5%AE%89%E5%AE%9A%E7%89%88%E3%80%91%E5%8B%95%E7%94%BBURL%E3%81%8B%E3%82%89%E9%AB%98%E7%B2%BE%E5%BA%A6%E6%96%87%E5%AD%97%E8%B5%B7%E3%81%93%E3%81%97%E5%AE%9F%E8%A1%8C%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88.ipynb) | シンプルなURL入力 |
@@ -82,18 +115,17 @@ MyDrive/Colab/Whisper_Transcripts/
 | [【旧版】高性能文字起こし実行スクリプト_(モデル・量子化_選択肢追加版)](notebooks/%E3%80%90%E6%97%A7%E7%89%88%E3%80%91%E9%AB%98%E6%80%A7%E8%83%BD%E6%96%87%E5%AD%97%E8%B5%B7%E3%81%93%E3%81%97%E5%AE%9F%E8%A1%8C%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88_%28%E3%83%A2%E3%83%87%E3%83%AB%E3%83%BB%E9%87%8F%E5%AD%90%E5%8C%96_%E9%81%B8%E6%8A%9E%E8%82%A2%E8%BF%BD%E5%8A%A0%E7%89%88%29.ipynb) | 旧版・ローカル一括 |
 | [【旧版】動画URLから高精度文字起こし実行スクリプト](notebooks/%E3%80%90%E6%97%A7%E7%89%88%E3%80%91%E5%8B%95%E7%94%BBURL%E3%81%8B%E3%82%89%E9%AB%98%E7%B2%BE%E5%BA%A6%E6%96%87%E5%AD%97%E8%B5%B7%E3%81%93%E3%81%97%E5%AE%9F%E8%A1%8C%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88.ipynb) | 旧版・URL入力 |
 
-従来のWhisperノートブックはそのまま残っています。過去版の使い方は [USAGE.md](USAGE.md) を参照してください。既存ノートブックは各作成時点の依存関係に基づいており、現在のColab環境では再調整が必要な場合があります。
+旧版の使い方は [USAGE.md](USAGE.md) を参照してください。既存ノートブックは各作成時点の依存関係に基づいており、現在の Colab 環境では再調整が必要な場合があります。
 
 ## 技術情報・ライセンス
 
-再現性のため、Transformers `5.27.1` と Google Gen AI SDK `3.12.0` を固定し、モデルはリビジョン `e7a14c47621a0b2f905fe22e42f601ac0e218201` を指定します。Colabの既存PyTorch環境を利用します。
+- [Cohere Transcribe 2](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) / [Transformers](https://huggingface.co/docs/transformers/model_doc/cohere_asr_v2)
+- [OpenAI Whisper](https://github.com/openai/whisper) / [faster-whisper](https://github.com/guillaumekln/faster-whisper)
+- [FFmpeg](https://ffmpeg.org/) / [yt-dlp](https://github.com/yt-dlp/yt-dlp) / [Google Gemini](https://ai.google.dev/)
 
-- 音声認識：[Cohere Transcribe 2](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) / [Transformers](https://huggingface.co/docs/transformers/model_doc/cohere_asr_v2)
-- 旧版：[OpenAI Whisper](https://github.com/openai/whisper) / [faster-whisper](https://github.com/guillaumekln/faster-whisper)
-- 音声・動画：[FFmpeg](https://ffmpeg.org/)、AI後処理：[Google Gemini](https://ai.google.dev/)
-- ノートブックのソースコード：[MIT License](LICENSE)。Cohereのモデル重みはApache 2.0、ほかの関連モデルやライブラリにはそれぞれのライセンスが適用されます。モデル重みはリリースに同梱しません。
+ノートブックのソースコードは [MIT License](LICENSE)。モデル・各ライブラリにはそれぞれのライセンスが適用されます。モデル重みはリリースに同梱しません。
 
-不具合・提案は [Issues](https://github.com/Taichi2005/GoogleColab_Whisper/issues) へ。エラー、Notebook名、Colabランタイム・GPUと再現手順を添えてください。APIキーや個人情報、機密文字起こしは掲載しないでください。
+[Issues](https://github.com/Taichi2005/GoogleColab_Whisper/issues) では再現手順、Notebook名、ランタイム・GPU、エラーメッセージをお知らせください。APIキー、個人情報、機密の文字起こしは掲載しないでください。
 
 ---
 
