@@ -1,31 +1,39 @@
 <div align="center">
 
-<img src="docs/assets/hero.svg" alt="GoogleColab Whisper — 日本語書き起こしを、もっと自由に。" width="100%">
+<img src="docs/assets/hero.svg" alt="KoeFlux ASR — 日本語書き起こしを、もっと自由に。" width="100%">
 
-# GoogleColab Whisper
+# KoeFlux ASR — Japanese Speech-to-Text
 
-音声・動画の文字起こしから字幕・AI 後処理まで。<br>
-日本語に強いモデルを、ひとつの Google Colab ノートブックから。
+日本語音声認識・文字起こし（ASR）から字幕・AI 後処理まで。<br>
+Haas・Cohere・Whisper など20の選択肢を、ひとつの Google Colab ノートブックから。
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Taichi2005/GoogleColab_Whisper/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)
-[![Latest release](https://img.shields.io/github/v/release/Taichi2005/GoogleColab_Whisper?display_name=tag&include_prereleases&style=flat)](https://github.com/Taichi2005/GoogleColab_Whisper/releases/tag/unified-speed-2026.12.29)
-[![MIT](https://img.shields.io/github/license/Taichi2005/GoogleColab_Whisper?style=flat)](LICENSE)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)
+[![Latest release](https://img.shields.io/github/v/release/Taichi2005/koeflux-asr?display_name=tag&include_prereleases&style=flat)](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-2026.12.29)
+[![MIT](https://img.shields.io/github/license/Taichi2005/koeflux-asr?style=flat)](LICENSE)
 
-[クイックスタート](#クイックスタート) · [モデル選択](#モデル選択) · [機能一覧](#機能一覧) · [検証結果](#検証結果) · [過去のノートブック](#過去のノートブック)
+[English](#overview-english) · [クイックスタート](#クイックスタート) · [モデル選択](#モデル選択) · [機能一覧](#機能一覧) · [検証結果](#検証結果) · [過去のノートブック](#過去のノートブック)
 
 </div>
 
 ---
 
+## Overview (English)
+
+**KoeFlux ASR** is a Japanese-first automatic speech recognition (ASR) and speech-to-text notebook for Google Colab. It is a practical Whisper alternative for transcribing Japanese audio and video, with 20 selectable model/runtime presets, including Haas-ja v1.5, Cohere Transcribe 2, Whisper, KLab ASR, Kanaria, Kitsune, IBM Granite TurboCTC and NVIDIA Parakeet. Use Google Drive or permitted URL sources, generate TXT, timed TXT, SRT subtitles and JSON processing metadata, and optionally summarize or translate results with Gemini. Speech recognition itself does not require a paid API key.
+
+**Quick start:** [Open in Google Colab](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb), select a GPU runtime, run setup and Drive mounting, choose the input and model, then run transcription. Haas ONNX FP16 is the Japanese-first default. CPU/GPU requirements and individual model licenses apply; the additional experimental presets have limited verification and are not all tested end-to-end in Colab.
+
+Formerly known as **GoogleColab_Whisper** / GoogleColab Whisper. The KoeFlux rebrand changes notebook headings, opening badges and documentation; the 20-preset Python code cells are unchanged. Existing notebook filenames, Google Drive folder structure, releases and commit history are retained.
+
 ## 日本語の文字起こしに、もう迷わない
 
-**Haas-ja v1.5 ONNX FP16** を標準モデルにした最新統合版では、日本語専用モデル、Cohere、Whisper を用途に合わせて切り替えられます。音声認識そのものに有料 API キーは不要です。ファイルを入れ、モデルを選び、セルを実行するだけ。
+KoeFlux ASR（旧 GoogleColab_Whisper）は、**Haas-ja v1.5 ONNX FP16** を標準モデルにした日本語優先の書き起こしツールです。最新版では、日本語専用モデル、Cohere、Whisper を用途に合わせて切り替えられます。音声認識そのものに有料 API キーは不要です。ファイルを入れ、モデルを選び、セルを実行するだけ。
 
 | 日本語精度重視 | 一つの操作画面 | 既存データとの互換性 |
 | :--- | :--- | :--- |
 | Haas FP16 を初期選択。合計20種類のモデル・実行方式を選択可能。 | 4つの入力モード、4つの出力形式、任意の Gemini 処理を統合。 | 従来の Google Drive フォルダとノートブックを維持。入力ファイルは変更しない。 |
 
-**[最新版をすぐ開く ↗](https://colab.research.google.com/github/Taichi2005/GoogleColab_Whisper/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)** 　·　 [ダウンロード・更新履歴 ↗](https://github.com/Taichi2005/GoogleColab_Whisper/releases/tag/unified-speed-2026.12.29)
+**[最新版をすぐ開く ↗](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)** 　·　 [ダウンロード・更新履歴 ↗](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-2026.12.29)
 
 ## クイックスタート
 
@@ -42,7 +50,7 @@
 
 ### Google Drive の配置
 
-既定パスは従来版と共通です。すでにフォルダがある場合、そのまま利用できます。
+KoeFluxへの名称変更ではノートブックの見出し・冒頭バッジ・ドキュメントを整備しました。20選択肢のコードセルは変更せず、既定パス・ファイル名・既存リリースも保持しています。すでにフォルダがある場合、そのまま利用できます。
 
 ```text
 MyDrive/
@@ -176,6 +184,9 @@ RTFxは音声長を推論時間で割った倍率で、個別ファイルの待�
 
 ## 検証結果
 
+名称変更版はドキュメント・見出し・バッジの更新です。コードセルは前版から変更していません。以下の実行結果は[高速モデル拡張版のリリース](https://github.com/Taichi2005/koeflux-asr/releases/tag/unified-speed-2026.12.29)の検証記録です（前版配布Notebook SHA-256: `661de7ad2fba21505901237f4aaec5a2490fba44a419e3135c9dfe29c83592a8`）。名称変更版の全セル再実行を示すものではありません。
+
+
 ### 今回の拡張版の直接ワーカー実測
 
 固定した speech.cpp v0.20.3 と Kanaria Q4_K のモデル・バイナリSHAを照合し、Linux CPUで[公開日本語音声サンプル](https://huggingface.co/datasets/japanese-asr/ja_asr.common_voice_8_0/resolve/main/sample.flac) 6.984秒を使って直接推論を確認しました。worker protocol 4のCPU準備成功、モデルロード6.866秒、CPU 2スレッドで認識4.429秒、日本語出力、正常終了（exit 0）。KLab Q4_K も同じ6.984秒音声で、モデル346,903,552バイト・SHAを確認し、worker protocol 4のCPU動作成功、モデルロード12.004秒、CPU 2スレッドで認識7.396秒、日本語出力（仕様どおり句読点なし）、正常終了（exit 0）を確認しました。Haas Q6_Kも同一音声でモデル536,358,176バイト・SHAを照合し、固定ワーカーのprotocol 4 CPU準備成功、起動7.375秒、CPU 2スレッドでverbatim認識4.699秒、intended再認識2.738秒（同一の日本語出力）、正常終了（exit 0）を確認しました。これらはワーカー単体のスモークテストであり、Colabでの統合Notebook全セル実行、認識精度の評価、または一般的な速度ベンチマークではありません。
@@ -194,7 +205,7 @@ RTFxは音声長を推論時間で割った倍率で、個別ファイルの待�
 | Drive 保存と再読み込み | TXT・時刻付き TXT・SRT・JSON |
 | 独立 QA | 既存機能 11/11、Haas 固有4件、実ファイル回帰 合格 |
 
-2026-12-29、前版の GitHub 上の [検証対象コミット](https://github.com/Taichi2005/GoogleColab_Whisper/commit/2f4fe78d0be995da54999827ff148edabdf92250) のノートブックを SHA-256 照合し、Colab Tesla T4 で全コードセルを実行しました。標準 Haas FP16 のまま単体入力と全形式出力のみ変更しています。エンコーダーは CUDA、公式ネイティブデコーダーは CPU で処理されました。
+2026-12-29、前版の GitHub 上の [検証対象コミット](https://github.com/Taichi2005/koeflux-asr/commit/2f4fe78d0be995da54999827ff148edabdf92250) のノートブックを SHA-256 照合し、Colab Tesla T4 で全コードセルを実行しました。標準 Haas FP16 のまま単体入力と全形式出力のみ変更しています。エンコーダーは CUDA、公式ネイティブデコーダーは CPU で処理されました。
 
 <details>
 <summary>詳細な実測結果と再現性情報</summary>
@@ -205,7 +216,7 @@ RTFxは音声長を推論時間で割った倍率で、個別ファイルの待�
 - 前版の Cohere 統合版：同日 T4 で合成日本語音声16.2秒、キャッシュ済み準備17.47秒、認識・保存2.94秒、4形式の Drive 保存を確認。独立 QA 11/11、入力収集回帰6/6 合格。
 - Cohere 独立版の先行試験：同じ長さの合成音声を4.66秒、初回モデル準備53.19秒（別計測）で処理し、TXT/SRT の Drive 保存を確認。
 
-[前版 Haas のリリース詳細](https://github.com/Taichi2005/GoogleColab_Whisper/releases/tag/unified-haas-2026.12.29) · [さらに前の統合版検証記録](https://github.com/Taichi2005/GoogleColab_Whisper/releases/tag/unified-2026.12.29)
+[前版 Haas のリリース詳細](https://github.com/Taichi2005/koeflux-asr/releases/tag/unified-haas-2026.12.29) · [さらに前の統合版検証記録](https://github.com/Taichi2005/koeflux-asr/releases/tag/unified-2026.12.29)
 
 </details>
 
@@ -247,7 +258,7 @@ RTFxは音声長を推論時間で割った倍率で、個別ファイルの待�
 
 過去の使い方は [USAGE.md](USAGE.md) を参照してください。旧ノートブックは作成当時の依存関係を使用しており、現在の Colab 環境では調整が必要になる場合があります。
 
-[旧統合版のリリース](https://github.com/Taichi2005/GoogleColab_Whisper/releases/tag/unified-2026.12.29) ｜ [Cohere 独立版](notebooks/Cohere_Transcribe_2_Japanese.ipynb)
+[旧統合版のリリース](https://github.com/Taichi2005/koeflux-asr/releases/tag/unified-2026.12.29) ｜ [Cohere 独立版](notebooks/Cohere_Transcribe_2_Japanese.ipynb)
 
 ## 技術・ライセンス
 
@@ -264,7 +275,7 @@ RTFxは音声長を推論時間で割った倍率で、個別ファイルの待�
 
 ソースコードは [MIT License](LICENSE)。KLab / Kitsune は CC BY-NC 4.0（KLabは非商用研究用途のみ、Kitsuneは非商用利用のみ）、Kanaria は上流MITの帰属、Parakeet はCC BY 4.0の帰属条件に従ってください。モデル・外部ライブラリには各提供元のライセンスが適用されます。モデルの重み・API キー・利用者の音声はリリースに同梱しません。
 
-[Issues](https://github.com/Taichi2005/GoogleColab_Whisper/issues) に不具合を報告する際は、再現手順、ノートブック名、ランタイム・GPU、エラーメッセージを記載してください。API キーや個人情報、機密の文字起こし結果は掲載しないでください。
+[Issues](https://github.com/Taichi2005/koeflux-asr/issues) に不具合を報告する際は、再現手順、ノートブック名、ランタイム・GPU、エラーメッセージを記載してください。API キーや個人情報、機密の文字起こし結果は掲載しないでください。
 
 ---
 
@@ -272,6 +283,6 @@ RTFxは音声長を推論時間で割った倍率で、個別ファイルの待�
 
 **書き起こしを、もっと身近に。**
 
-[Open in Colab](https://colab.research.google.com/github/Taichi2005/GoogleColab_Whisper/blob/main/notebooks/Whisper_Cohere_Unified.ipynb) · [Releases](https://github.com/Taichi2005/GoogleColab_Whisper/releases) · [Taichi2005](https://github.com/Taichi2005)
+[Open in Colab](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb) · [Releases](https://github.com/Taichi2005/koeflux-asr/releases) · [Taichi2005](https://github.com/Taichi2005)
 
 </div>

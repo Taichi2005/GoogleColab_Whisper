@@ -1,6 +1,6 @@
-# 📖 詳細な使い方ガイド - GoogleColab_Whisper
+# 📖 詳細な使い方ガイド - KoeFlux ASR
 
-このガイドでは、GoogleColab_Whisperの各ノートブックの詳しい使い方を説明します。
+このガイドでは、KoeFlux ASR（旧 GoogleColab_Whisper）の旧ノートブックの詳しい使い方を説明します。最新の20プリセット統合版は[READMEのクイックスタート](README.md#クイックスタート)をご覧ください。
 
 ---
 
@@ -1790,7 +1790,7 @@ gemini_api_key = userdata.get('GEMINI_API_KEY')
 
 このガイドで解決しない問題がある場合:
 
-1. **GitHubのIssues**: [Issues](https://github.com/Taichi2005/GoogleColab_Whisper/issues)
+1. **GitHubのIssues**: [Issues](https://github.com/Taichi2005/koeflux-asr/issues)
 2. **README**: [README.md](README.md)
 3. **公式ドキュメント**:
    - [faster-whisper](https://github.com/guillaumekln/faster-whisper)

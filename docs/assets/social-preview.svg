@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+<title id="title">KoeFlux ASR — Japanese speech-to-text for Google Colab</title><desc id="desc">Twenty speech recognition model and runtime presets. Haas FP16 is the default.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101629"/><stop offset=".55" stop-color="#172540"/><stop offset="1" stop-color="#0a2830"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#36c9b2" stop-opacity=".22"/><stop offset="1" stop-color="#36c9b2" stop-opacity="0"/></radialGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#79e9cf"/><stop offset="1" stop-color="#91b9ff"/></linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#20324a"/><stop offset="1" stop-color="#13263b"/></linearGradient>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#bac9ed" stroke-opacity=".075"/></pattern>
+</defs>
+<rect width="1280" height="640" fill="url(#bg)"/>
+<rect x="638" width="642" height="640" fill="url(#grid)"/>
+<ellipse cx="990" cy="298" rx="285" ry="281" fill="url(#glow)"/>
+<rect x="30" y="30" width="1220" height="580" rx="26" fill="none" stroke="#7c9dbb" stroke-opacity=".43" stroke-width="1.5"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<g transform="translate(67 66)"><g transform="translate(0 0)"><rect width="54" height="54" rx="15" fill="#7ee7d1"/><g stroke="#102b33" stroke-width="4.6" stroke-linecap="round" fill="none"><path d="M12 27h0m7-10v20m8-29v38m8-28v18m7-9h0"/></g></g><text x="72" y="23" font-size="19" font-weight="700" letter-spacing="2.2" fill="#8ce8d5">TAICHI2005 / OPEN NOTEBOOKS</text><text x="72" y="45" font-size="17" fill="#a5b7d0">DECEMBER 2026</text></g>
+<text x="64" y="238" font-size="90" font-weight="800" letter-spacing="-3.4" fill="#f8fbff">KoeFlux <tspan fill="url(#accent)">ASR</tspan></text>
+<text x="68" y="306" font-size="40" font-weight="700" letter-spacing="-1.2" fill="url(#accent)">Japanese speech-to-text</text>
+<text x="68" y="352" font-size="36" fill="#d0deed">for Google Colab</text>
+<g transform="translate(67 416)">
+<rect width="570" height="111" rx="18" fill="#113942" stroke="#399f94" stroke-width="1.5"/>
+<text x="21" y="77" font-size="70" font-weight="800" fill="#80ebd7">20</text>
+<text x="119" y="45" font-size="27" font-weight="700" fill="#f0fbfc">MODEL / RUNTIME PRESETS</text>
+<text x="120" y="78" fill="#b9d9dd" font-size="23">Haas FP16 default · GPU / CPU options</text>
+</g>
+<g transform="translate(698 151) scale(1.05)"><g>
+<rect width="492" height="318" rx="23" fill="#0b1627" stroke="#48677f" stroke-width="1.5"/>
+<rect x="1" y="1" width="490" height="44" rx="22" fill="#21324a"/>
+<circle cx="23" cy="22" r="4.8" fill="#e98c91"/><circle cx="39" cy="22" r="4.8" fill="#edc68f"/><circle cx="55" cy="22" r="4.8" fill="#78d8b5"/>
+<text x="246" y="28" text-anchor="middle" font-size="16" letter-spacing="1.4" font-weight="700" fill="#c3d7ea">KOEFLUX PIPELINE</text>
+<text x="24" y="72" font-size="14" letter-spacing="1.3" font-weight="700" fill="#a4bdd7">01 · SOURCE AUDIO</text>
+<rect x="22" y="83" width="448" height="76" rx="12" fill="#142840" stroke="#2e5064"/>
+<line x1="43" y1="122" x2="449" y2="122" stroke="#7de9cd" stroke-opacity=".2"/>
+<g stroke="url(#accent)" stroke-width="5" stroke-linecap="round"><path d="M43 118v8 M53.1 114.5v15 M63.2 108v28 M73.3 116v12 M83.4 101.5v41 M93.5 94v56 M103.6 107.5v29 M113.7 88.5v67 M123.8 100.5v43 M133.89999999999998 112v20 M144 106v32 M154.1 96v52 M164.2 110.5v23 M174.29999999999998 115v14 M184.4 104v36 M194.5 95.5v53 M204.6 113.5v17 M214.7 109v26 M224.79999999999998 99.5v45 M234.9 90.5v63 M245 103v38 M255.1 114.5v15 M265.2 106v32 M275.29999999999995 97.5v49 M285.4 113.5v17 M295.5 117.5v9 M305.59999999999997 103.5v37 M315.7 93.5v57 M325.8 107.5v29 M335.9 88.5v67 M346 100.5v43 M356.09999999999997 113v18 M366.2 107v30 M376.3 92.5v59 M386.4 100v44 M396.5 114.5v15 M406.59999999999997 108v28 M416.7 102.5v39 M426.8 113v18 M436.9 116.5v11 M447 119.5v5"/></g>
+<path d="M246 163v13m-5-5 5 5 5-5" fill="none" stroke="#8cd8ca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="22" y="183" width="448" height="81" rx="12" fill="url(#card)" stroke="#49776f"/>
+<text x="42" y="207" fill="#8be2cc" font-size="14" font-weight="700" letter-spacing="1.2">02 · TRANSCRIPT</text>
+<rect x="42" y="219" width="307" height="6" rx="3" fill="#d2e2f7"/><rect x="42" y="233" width="258" height="6" rx="3" fill="#afc6dd"/><rect x="42" y="247" width="283" height="6" rx="3" fill="#789ab6"/>
+<circle cx="431" cy="227" r="18" fill="#79e1c6"/><path d="m422 227 6 6 12-13" fill="none" stroke="#112f3b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-size="14" font-weight="700" text-anchor="middle"><rect x="22" y="276" width="101" height="25" rx="7" fill="#24364c"/><text x="72.5" y="294" fill="#d4e6f8">TXT</text><rect x="137" y="276" width="101" height="25" rx="7" fill="#24364c"/><text x="187.5" y="294" fill="#d4e6f8">TIMED TXT</text><rect x="253" y="276" width="101" height="25" rx="7" fill="#24364c"/><text x="303.5" y="294" fill="#d4e6f8">SRT</text><rect x="369" y="276" width="101" height="25" rx="7" fill="#24364c"/><text x="419.5" y="294" fill="#d4e6f8">JSON</text></g>
+</g></g>
+<text x="956" y="520" fill="#bce4e6" text-anchor="middle" font-size="21" font-weight="700">AUDIO → TEXT → EXPORT</text>
+</g>
+</svg>
