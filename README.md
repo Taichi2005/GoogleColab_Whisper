@@ -5,13 +5,14 @@
 # KoeFlux ASR — Japanese Speech-to-Text
 
 日本語音声認識・文字起こし（ASR）から字幕・AI 後処理まで。<br>
-Haas・Cohere・Whisper など20の選択肢を、ひとつの Google Colab ノートブックから。
+Haas・Cohere・Whisper などGPU/CPU 20の選択肢と、TPU専用7の選択肢をGoogle Colabから。
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)
-[![Latest release](https://img.shields.io/github/v/release/Taichi2005/koeflux-asr?display_name=tag&include_prereleases&style=flat)](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-2026.12.29)
+[![GPU / CPU Edition](https://img.shields.io/badge/Colab-GPU%20%2F%20CPU-1e8e3e?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)
+[![TPU Edition](https://img.shields.io/badge/Colab-TPU%20Edition-5367e8?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/KoeFlux_ASR_TPU.ipynb)
+[![Latest release](https://img.shields.io/github/v/release/Taichi2005/koeflux-asr?display_name=tag&include_prereleases&style=flat)](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-tpu-2026.12.29)
 [![MIT](https://img.shields.io/github/license/Taichi2005/koeflux-asr?style=flat)](LICENSE)
 
-[English](#overview-english) · [クイックスタート](#クイックスタート) · [モデル選択](#モデル選択) · [機能一覧](#機能一覧) · [検証結果](#検証結果) · [過去のノートブック](#過去のノートブック)
+[English](#overview-english) · [TPU専用版](#tpu専用版) · [クイックスタート](#クイックスタート) · [モデル選択](#モデル選択) · [機能一覧](#機能一覧) · [検証結果](#検証結果) · [過去のノートブック](#過去のノートブック)
 
 </div>
 
@@ -19,7 +20,7 @@ Haas・Cohere・Whisper など20の選択肢を、ひとつの Google Colab ノ�
 
 ## Overview (English)
 
-**KoeFlux ASR** is a Japanese-first automatic speech recognition (ASR) and speech-to-text notebook for Google Colab. It is a practical Whisper alternative for transcribing Japanese audio and video, with 20 selectable model/runtime presets, including Haas-ja v1.5, Cohere Transcribe 2, Whisper, KLab ASR, Kanaria, Kitsune, IBM Granite TurboCTC and NVIDIA Parakeet. Use Google Drive or permitted URL sources, generate TXT, timed TXT, SRT subtitles and JSON processing metadata, and optionally summarize or translate results with Gemini. Speech recognition itself does not require a paid API key.
+**KoeFlux ASR** is a Japanese-first automatic speech recognition (ASR) and speech-to-text notebook for Google Colab. It is a practical Whisper alternative for transcribing Japanese audio and video, with 20 selectable GPU/CPU model/runtime presets and a separate 7-preset TPU edition, including Haas-ja v1.5, Cohere Transcribe 2, Whisper, KLab ASR, Kanaria, Kitsune, IBM Granite TurboCTC and NVIDIA Parakeet. Use Google Drive or permitted URL sources, generate TXT, timed TXT, SRT subtitles and JSON processing metadata, and optionally summarize or translate results with Gemini. Speech recognition itself does not require a paid API key.
 
 **Quick start:** [Open in Google Colab](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb), select a GPU runtime, run setup and Drive mounting, choose the input and model, then run transcription. Haas ONNX FP16 is the Japanese-first default. CPU/GPU requirements and individual model licenses apply; the additional experimental presets have limited verification and are not all tested end-to-end in Colab.
 
@@ -33,7 +34,55 @@ KoeFlux ASR（旧 GoogleColab_Whisper）は、**Haas-ja v1.5 ONNX FP16** を標�
 | :--- | :--- | :--- |
 | Haas FP16 を初期選択。合計20種類のモデル・実行方式を選択可能。 | 4つの入力モード、4つの出力形式、任意の Gemini 処理を統合。 | 従来の Google Drive フォルダとノートブックを維持。入力ファイルは変更しない。 |
 
-**[最新版をすぐ開く ↗](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)** 　·　 [ダウンロード・更新履歴 ↗](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-2026.12.29)
+**[最新版をすぐ開く ↗](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)** 　·　 [ダウンロード・更新履歴 ↗](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-tpu-2026.12.29)
+
+## TPU専用版
+
+<img src="docs/assets/tpu-hero.svg" alt="KoeFlux ASR TPU Edition" width="100%">
+
+TPU Edition はTPU専用ノートブックです。既存のGPU/CPU統合版を変更せず、別の入口を追加しました。
+
+|  | GPU / CPU Edition | TPU Edition |
+| :--- | :--- | :--- |
+| Colab | [開く](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb) | [開く](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/KoeFlux_ASR_TPU.ipynb) |
+| 選択肢 | 20プリセット | 7プリセット |
+| 標準 | Haas-ja v1.5 ONNX FP16 | Whisper large-v3-turbo TPU |
+| ランタイム | CUDA GPU / 一部CPU | TPU v5e-1 / v6e-1（可視1デバイス） |
+| 検証状況 | 下記GPU/CPU実測記録 | 独立QA合格（静的・モック・実FFmpeg）。TPU実機推論未確認 |
+
+### TPU版のモデル
+
+| プリセット | モデルライセンス |
+| :--- | :--- |
+| **whisper-large-v3-turbo-tpu（標準）** | [MIT](https://huggingface.co/openai/whisper-large-v3-turbo) |
+| whisper-large-v3-tpu | [Apache-2.0](https://huggingface.co/openai/whisper-large-v3) |
+| granite-turboctc-tpu | [Apache-2.0](https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc) |
+| kitsune-p0.3b-tpu | [CC BY-NC 4.0](https://huggingface.co/Multy123/kitsune-transcribe-p0.3b-ja) |
+| kitsune-p0.1b-tpu | [CC BY-NC 4.0](https://huggingface.co/Multy123/kitsune-transcribe-p0.1b-ja) |
+| kitsune-p0.05b-tpu | [CC BY-NC 4.0](https://huggingface.co/Multy123/kitsune-transcribe-p0.05b-ja) |
+| cohere2-tpu | [Apache-2.0](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) |
+
+Kitsuneは非商用利用に限られます。Haas ONNX、GGUF/speech.cpp、CUDA専用高速推論などはTPU版には含めません。JAXも併用しません。
+
+### TPU版の使い方
+
+1. [TPU版を開く](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/KoeFlux_ASR_TPU.ipynb)。
+2. ランタイムの設定でTPU v5e-1またはv6e-1を選び、接続します。
+3. 環境確認セルで実際のTPUテンソル演算が成功することを確認。失敗した場合は停止し、CPU/GPUへの自動切り替えはしません。
+4. Driveをマウントし、入力、モデル、出力を選択して実行。
+
+既存の `MyDrive/Colab/Whisper_Transcripts/` 階層と4入力モードを維持。TXT、時刻付きTXT、SRT、JSON（処理メタデータ）、全形式出力の5選択と任意のGeminiを利用できます。TPU版のタイムスタンプは認識クリップの実際の境界に基づくため、単語単位ではありません。faster-whisperのVAD・ビーム探索へのフォールバックは行いません。
+
+<details>
+<summary>TPU環境・ハードウェア・検証条件</summary>
+
+- [Colab 2026-12-07ランタイム](https://research.google.com/colaboratory/runtime-version-faq.html)を前提：torch 2.14.1 / torch-tpu 0.2.0 / libtpu 0.0.50 / NumPy 2.4.6、Transformers 5.27.1。推論はBF16。
+- v5eはBF16理論197 TFLOPs・HBM16 GiB/チップ、v6eは918 TFLOPs・32 GiB/チップ（[Google公式仕様](https://docs.cloud.google.com/compute/docs/tpus/tpu-machines)）。理論値は音声認識の実測速度やColabの割当を保証しません。
+- TPUの初回コンパイル・モデル取得と認識時間は別です。モデルや入力形状で変わります。
+- 独立QA：互換性6/6、7モデル・ハードウェアのモック試験、実FFmpegで65.25秒の音声と分割22ケースを検証。ソース処理前にもTPUを再確認します。TPUランタイムの割当を試みましたが未接続のため、実機推論は未確認です。下記のT4・CPUテストはGPU/CPU版の記録であり、TPUの速度や精度を示しません。
+- [Colab公式FAQ](https://research.google.com/colaboratory/faq.html?hl=ja) / [Google CloudネイティブTorchTPU](https://docs.cloud.google.com/tpu/docs/pytorch-on-tpu?hl=ja)
+
+</details>
 
 ## クイックスタート
 
@@ -235,12 +284,13 @@ RTFxは音声長を推論時間で割った倍率で、個別ファイルの待�
 従来版・独立版も削除していません。必要なら、今までの使い方に戻せます。
 
 <details>
-<summary>全12本のノートブック一覧を表示</summary>
+<summary>全13本のノートブック一覧を表示</summary>
 
 
 | Notebook | 用途 |
 | :--- | :--- |
 | [Haas × Cohere × Whisper Unified（最新版）](notebooks/Whisper_Cohere_Unified.ipynb) | 4つの入力モード、モデル選択、TXT/SRT、Gemini |
+| [KoeFlux ASR TPU Edition（TPU専用版）](notebooks/KoeFlux_ASR_TPU.ipynb) | TPU専用・7選択肢・Drive/URL |
 | [Cohere Transcribe 2 Japanese（独立版）](notebooks/Cohere_Transcribe_2_Japanese.ipynb) | 日本語認識精度優先、Drive一括処理 |
 | [【完成版】高性能文字起こし実行スクリプト_(モデル・量子化_選択肢追加版)](notebooks/%E3%80%90%E5%AE%8C%E6%88%90%E7%89%88%E3%80%91%E9%AB%98%E6%80%A7%E8%83%BD%E6%96%87%E5%AD%97%E8%B5%B7%E3%81%93%E3%81%97%E5%AE%9F%E8%A1%8C%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88_%28%E3%83%A2%E3%83%87%E3%83%AB%E3%83%BB%E9%87%8F%E5%AD%90%E5%8C%96_%E9%81%B8%E6%8A%9E%E8%82%A2%E8%BF%BD%E5%8A%A0%E7%89%88%29.ipynb) | Whisper系モデル・量子化選択、Drive一括処理 |
 | [【完成版】動画URLから高精度文字起こし＆Gemini処理実行（プレイリスト対応版）](notebooks/%E3%80%90%E5%AE%8C%E6%88%90%E7%89%88%E3%80%91%E5%8B%95%E7%94%BBURL%E3%81%8B%E3%82%89%E9%AB%98%E7%B2%BE%E5%BA%A6%E6%96%87%E5%AD%97%E8%B5%B7%E3%81%93%E3%81%97%EF%BC%86Gemini%E5%87%A6%E7%90%86%E5%AE%9F%E8%A1%8C%EF%BC%88%E3%83%97%E3%83%AC%E3%82%A4%E3%83%AA%E3%82%B9%E3%83%88%E5%AF%BE%E5%BF%9C%E7%89%88%EF%BC%89.ipynb) | YouTube動画・プレイリスト |
