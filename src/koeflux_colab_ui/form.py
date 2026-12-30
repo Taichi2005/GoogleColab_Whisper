@@ -59,7 +59,11 @@ download_dir = "/content/drive/MyDrive/Colab/Whisper_Transcripts/downloaded_audi
 #@markdown APIキーはColabの鍵マークで GEMINI_API_KEY を登録。Notebookにはキーを書かないでください。
 gemini_enabled = False #@param {type:"boolean"}
 gemini_mode = "summary" #@param ["summary","translate","custom"]
-gemini_model = "gemini-flash-latest" #@param {type:"string"}
+#@markdown モデルの既定値は **Gemini Helium**。Neon・Carbonは有料API枠のみ。Hydrogen・3.8 Flash・3.5 Flash-Lite・Heliumは無料枠もありますが、利用可否・上限・料金はAPIキーのプロジェクトによります。
+#@markdown `gemini-flash-latest` は自動更新される別名です。固定モデルIDを推奨します。`gemini_custom_model` が空欄でなければ選択欄より優先します。エラー時に別モデルへ自動変更しません。
+#@markdown 無料枠では送信内容がGoogleのサービス改善に使われる場合があります。機密情報を送信しないでください。[モデル一覧](https://aistudio.google.com/docs/models)・[料金](https://aistudio.google.com/docs/pricing)
+gemini_model = "gemini-helium" #@param ["gemini-helium","gemini-4-neon","gemini-4-carbon","gemini-4-hydrogen","gemini-3.8-flash","gemini-3.5-flash-lite","gemini-flash-latest"]
+gemini_custom_model = "" #@param {type:"string"}
 gemini_target_language = "日本語" #@param {type:"string"}
 gemini_prompt = "" #@param {type:"string"}
 gemini_dir = "/content/drive/MyDrive/Colab/Whisper_Transcripts/gemini_outputs" #@param {type:"string"}
@@ -126,6 +130,12 @@ def _form_int_range(config, key, low, high):
 def prepare_form_config(draft):
     """Return a shallow copy with the exact existing config fields unchanged."""
     c = dict(draft)
+    # Form-only override; never add a new field to the backend configuration.
+    override = c.pop("gemini_custom_model", "")
+    if not isinstance(override, str):
+        raise ValueError("GeminiのモデルIDは文字列で指定してください。")
+    if override.strip():
+        c["gemini_model"] = override.strip()
     mode, preset, precision = c["input_mode"], c["model_preset"], c["precision"]
     if mode not in _FORM_MODES or preset not in _FORM_MODELS or c["output_format"] not in _FORM_OUTPUTS:
         raise ValueError("入力モード・モデル・出力形式を確認してください。")
@@ -234,6 +244,7 @@ _form_draft = dict(input_mode=input_mode, input_dir=input_dir, specific_filename
     model_preset=model_preset, language=language, output_format=output_format, output_dir=output_dir,
     include_metadata=include_metadata, legacy_header=legacy_header, overwrite=overwrite,
     gemini_enabled=gemini_enabled, gemini_mode=gemini_mode, gemini_model=gemini_model,
+    gemini_custom_model=gemini_custom_model,
     gemini_target_language=gemini_target_language, gemini_prompt=gemini_prompt, gemini_dir=gemini_dir,
     precision=precision, batch_seconds=batch_seconds, transcript_mode=transcript_mode,
     use_vad_filter=use_vad_filter, vad_min_silence_duration_ms=vad_min_silence_duration_ms,

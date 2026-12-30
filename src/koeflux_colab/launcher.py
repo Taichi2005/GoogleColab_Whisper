@@ -5,7 +5,9 @@ No imports of ASR dependencies, no base pip/uninstall, no implicit credentials.
 from __future__ import annotations
 
 import json
+import importlib.metadata as md
 import os
+import platform
 from pathlib import Path
 import re
 import shutil
@@ -33,6 +35,15 @@ haas_fast_opt_in preserve_downloads download_dir need_timestamps
 """.split())
 CREDENTIAL_NAMES = re.compile(r"TOKEN|SECRET|PASSWORD|PASS_PHRASE|PASSPHRASE|CREDENTIAL|PRIVATE[_-]?KEY|API[_-]?KEY|ACCESS[_-]?KEY|AUTH", re.I)
 WORKER = Path(__file__).resolve().with_name("worker.py")
+# CT2 4.9.5 Linux x86_64 binary is built against CUDA 12.8, not CUDA 13.
+# Hashes are pinned to NVIDIA's official PyPI Linux x86_64 wheels.
+CT2_CUDA12_WHEELS = (
+    ("nvidia-cublas-cu12", "12.8.4.1", "8ac4e771d5a348c551b2a426eda6193c19aa630236b418086020df5ba9667142"),
+    ("nvidia-cuda-runtime-cu12", "12.8.90", "adade8dcbd0edf427b7204d480d6066d33902cab2a4707dcfc48a2d0fd44ab90"),
+)
+CT2_CUDA12_SONAMES = ("nvidia/cublas/lib/libcublas.so.12", "nvidia/cublas/lib/libcublasLt.so.12",
+                     "nvidia/cuda_runtime/lib/libcudart.so.12")
+
 
 
 def _sanitize_env():
@@ -110,8 +121,12 @@ def dependency_plan(config, facts):
         requirements.append("yt-dlp[default]==2026.12.12")
     if config.get("gemini_enabled"):
         requirements.append("google-genai==3.12.0")
+    ct2_cuda12 = group == "whisper" and sys.platform == "linux" and facts.get("device") == "cuda" and str(facts.get("cuda") or "").split(".")[0] == "13"
+    if ct2_cuda12 and platform.machine().lower() not in {"x86_64", "amd64"}:
+        raise RuntimeError("CUDA13 Whisper compatibility wheels require Linux x86_64; no fallback.")
     return {"group":group,"requirements":requirements,"ort":list(ort) if ort else None,
-            "no_deps":no_deps,"requires_fw":bool(requires_fw)}
+            "no_deps":no_deps,"requires_fw":bool(requires_fw),
+            "ct2_cuda12":list(map(list, CT2_CUDA12_WHEELS)) if ct2_cuda12 else []}
 
 
 def _write_json(path, data):
@@ -205,6 +220,50 @@ def _install_dependencies(python, plan, facts, work, env):
         _pip(python,["--ignore-installed","--no-deps",f"{name}=={version}"],env)
     if plan["no_deps"]:
         _pip(python,["--ignore-installed","--no-deps",*plan["no_deps"]],env)
+    if plan.get("ct2_cuda12"):
+        if plan["group"] != "whisper" or plan["ct2_cuda12"] != list(map(list, CT2_CUDA12_WHEELS)):
+            raise RuntimeError("Unexpected CUDA12 sidecar plan.")
+        target=work/"venv"/"ct2_cuda12"
+        if target.exists():
+            raise RuntimeError("Unexpected preexisting CT2 CUDA12 sidecar.")
+        pinned=work/"ct2-cuda12-wheels.txt"
+        pinned.write_text("".join(f"{name}=={version} --hash=sha256:{digest}\n" for name,version,digest in CT2_CUDA12_WHEELS),encoding="utf-8")
+        # Not in Python site-packages: never changes inherited/locally protected metadata.
+        _pip(python,["--target",target,"--only-binary=:all:","--no-deps","--require-hashes","-r",pinned],env)
+
+
+def _ct2_worker_env(python, plan, work, env):
+    if not plan.get("ct2_cuda12"):
+        return env.copy()
+    if plan["group"] != "whisper" or plan["ct2_cuda12"] != list(map(list, CT2_CUDA12_WHEELS)):
+        raise RuntimeError("Unexpected CUDA12 sidecar plan.")
+    sidecar=work/"venv"/"ct2_cuda12"
+    target=sidecar.resolve(strict=True)
+    if not target.is_relative_to((work/"venv").resolve()) or sidecar.is_symlink():
+        raise RuntimeError("CT2 sidecar must be inside its own venv.")
+    actual=[(re.sub(r"[-_.]+","-",d.metadata["Name"]).lower(),d.version) for d in md.distributions(path=[str(target)])]
+    if sorted(actual) != sorted((name,version) for name,version,_ in CT2_CUDA12_WHEELS):
+        raise RuntimeError("Unexpected pinned CT2 CUDA12 sidecar distributions.")
+    libs=[]
+    for relative in CT2_CUDA12_SONAMES:
+        p=target/relative
+        if not p.is_file() or p.is_symlink() or not p.resolve().is_relative_to(target):
+            raise RuntimeError("Pinned CT2 CUDA12 library missing or invalid.")
+        if str(p.parent) not in libs:
+            libs.append(str(p.parent))
+    child=env.copy()
+    prior=child.get("LD_LIBRARY_PATH","")
+    child["LD_LIBRARY_PATH"]=os.pathsep.join(libs+([prior] if prior else []))
+    # Check the exact SONAMEs resolve from the intended sidecar in a disposable child,
+    # before importing CT2 or loading any model. Do not mutate the parent linker env.
+    _stream([python,"-I","-c",
+             'import ctypes,sys,pathlib; root=pathlib.Path(sys.argv[1]).resolve(); '
+             'names=sys.argv[2:]; handles=[ctypes.CDLL(pathlib.Path(n).name) for n in names]; '
+             'maps=pathlib.Path("/proc/self/maps").read_text(); '
+             'assert all(str(root/n) in maps for n in names), "CT2 CUDA12 loaded from wrong location"; '
+             'print("CT2 CUDA12 sidecar: 3 native libraries verified")',target,*CT2_CUDA12_SONAMES],child)
+    return child
+
 
 
 def launch(config, *, gemini_key=None, plan_only=False):
@@ -253,8 +312,9 @@ def launch(config, *, gemini_key=None, plan_only=False):
                  'assert all(pathlib.Path(sysconfig.get_path(k)).resolve().is_relative_to(p) '
                  'for k in ("purelib","platlib")); print("Isolated pip", pip.__version__)'],env)
         _install_dependencies(python,plan,facts,work,env)
-        _worker(python,"verify",config_path,work/"verify.json",env,facts_path=facts_path,plan_path=plan_path,redact=redact)
-        run_env=env.copy()
+        worker_env=_ct2_worker_env(python,plan,work,env)
+        _worker(python,"verify",config_path,work/"verify.json",worker_env,facts_path=facts_path,plan_path=plan_path,redact=redact)
+        run_env=worker_env.copy()
         if enabled and gemini_key:
             run_env["KOEFLUX_GEMINI_API_KEY"]=gemini_key
         try:

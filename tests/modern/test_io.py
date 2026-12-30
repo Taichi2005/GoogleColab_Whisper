@@ -212,17 +212,23 @@ class IOTests(unittest.TestCase):
     def test_gemini_modes_and_failure_preserves_raw(self):
         raw=o.save_outputs(self.job,self.result,self.cfg)["txt"]
         stored=raw.read_bytes()
-        client=types.SimpleNamespace(models=types.SimpleNamespace(generate_content=lambda **kw:types.SimpleNamespace(text="summary")))
+        client=types.SimpleNamespace(models=types.SimpleNamespace(generate_content=lambda **kw:types.SimpleNamespace(text="summary",candidates=[types.SimpleNamespace(finish_reason="STOP")])))
         self.assertIsNone(o.run_gemini(self.job,self.result,self.cfg,client=client))
         c=dict(self.cfg,gemini_enabled=True,gemini_mode="summary")
         dest=o.run_gemini(self.job,self.result,c,client=client)
+        for reason in ("MAX_TOKENS","SAFETY",None):
+            partial=types.SimpleNamespace(models=types.SimpleNamespace(generate_content=lambda **kw:types.SimpleNamespace(text="partial",candidates=[types.SimpleNamespace(finish_reason=reason)])))
+            original=dest.read_bytes()
+            with self.assertRaises(RuntimeError): o.run_gemini(self.job,self.result,dict(c,overwrite=True),client=partial)
+            self.assertEqual(dest.read_bytes(),original)
+
         self.assertEqual(dest.read_text("utf8"),"summary\n")
         c=dict(c,gemini_mode="custom",gemini_prompt="Summarize")
         self.assertTrue(o.run_gemini(self.job,self.result,c,client=client).is_file())
         c=dict(c,gemini_mode="translate",gemini_target_language="English")
-        ok=types.SimpleNamespace(models=types.SimpleNamespace(generate_content=lambda **kw:types.SimpleNamespace(text=o.make_srt(self.result).replace("テスト","test"))))
+        ok=types.SimpleNamespace(models=types.SimpleNamespace(generate_content=lambda **kw:types.SimpleNamespace(text=o.make_srt(self.result).replace("テスト","test"),candidates=[types.SimpleNamespace(finish_reason="STOP")])))
         self.assertTrue(o.run_gemini(self.job,self.result,c,client=ok).is_file())
-        bad=types.SimpleNamespace(models=types.SimpleNamespace(generate_content=lambda **kw:types.SimpleNamespace(text="bad")))
+        bad=types.SimpleNamespace(models=types.SimpleNamespace(generate_content=lambda **kw:types.SimpleNamespace(text="bad",candidates=[types.SimpleNamespace(finish_reason="STOP")])))
         with self.assertRaises((RuntimeError,ValueError)):o.run_gemini(self.job,self.result,dict(c,overwrite=True),client=bad)
         def fail(**kw):raise RuntimeError("SECRET")
         broken=types.SimpleNamespace(models=types.SimpleNamespace(generate_content=fail))

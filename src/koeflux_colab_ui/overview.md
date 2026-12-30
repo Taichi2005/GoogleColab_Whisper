@@ -53,6 +53,6 @@ URLは自分が利用・ダウンロード・書き起こしを許可されて�
 - `downloaded_audio`：許可されたURL音声を保持する場合だけ
 - `gemini_outputs`：Geminiを有効にした場合だけ
 
-出力形式、上書き、VAD、言語、精度、保存先変更はフォームの「高度な設定」で指定できます。Geminiは任意かつ既定でOFF、ONの場合だけ本文をGoogle Gemini APIへ送信します。必要なキーはColabのSecret（`GEMINI_API_KEY`）で管理し、フォームやNotebookの本文へ書かないでください。
+出力形式、上書き、VAD、言語、精度、保存先変更はフォームの「高度な設定」で指定できます。Geminiは任意かつ既定でOFF、ONの場合だけ本文をGoogle Gemini APIへ送信します。既定モデルは **Gemini Helium**。固定ID・最新別名・任意IDを選べます。NeonとCarbonは有料API枠のみ、その他の無料枠・上限・料金はプロジェクトの条件を確認してください。[モデル一覧](https://aistudio.google.com/docs/models)・[料金](https://aistudio.google.com/docs/pricing)。必要なキーはColabのSecret（`GEMINI_API_KEY`）で管理し、フォームやNotebookの本文へ書かないでください。
 
 [Haas ONNX](https://huggingface.co/third-intelligence/Haas-ja-v1.5-ONNX) · [Cohere Transcribe 2](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) · [Colab公式フォームガイド](https://colab.research.google.com/notebooks/forms.ipynb)

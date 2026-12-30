@@ -86,10 +86,12 @@ oldfields, oldoptions = literal_form(baseline)
 newfields, newoptions = literal_form(candidate)
 assert oldfields, "baseline form unexpectedly missing"
 mismatches = {key:(value,newfields.get(key,"<missing>")) for key,value in oldfields.items()
-              if key not in newfields or value != newfields[key]}
+              if key != "gemini_model" and (key not in newfields or value != newfields[key])}
 assert not mismatches, mismatches
 for key, choices in oldoptions.items():
     assert choices == newoptions[key], (key, choices, newoptions.get(key))
+assert newfields["gemini_model"] == "gemini-helium" and newfields["gemini_custom_model"] == ""
+assert newoptions["gemini_model"] == ["gemini-helium","gemini-4-neon","gemini-4-carbon","gemini-4-hydrogen","gemini-3.8-flash","gemini-3.5-flash-lite","gemini-flash-latest"]
 assert newfields["model_preset"] == "haas-ja-v1.5"
 assert newfields["language"] == "ja"
 assert newfields["allow_cpu"] is False and newfields["gemini_enabled"] is False
@@ -215,9 +217,9 @@ class QA(unittest.TestCase):
         O.save_outputs(job,dict(result,text="changed"),c)
         self.assertEqual(paths["txt"].read_bytes(),original)
         gcfg=dict(c,gemini_enabled=True,gemini_mode="translate_srt",gemini_target_language="French")
-        fake=NS(models=NS(generate_content=lambda **kwargs:NS(text=expected)))
+        fake=NS(models=NS(generate_content=lambda **kwargs:NS(text=expected,candidates=[NS(finish_reason="STOP")])))
         self.assertTrue(O.run_gemini(job,result,gcfg,paths,client=fake).is_file())
-        bad=NS(models=NS(generate_content=lambda **kwargs:NS(text=expected.replace("00:00:00,000","00:00:00,001"))))
+        bad=NS(models=NS(generate_content=lambda **kwargs:NS(text=expected.replace("00:00:00,000","00:00:00,001"),candidates=[NS(finish_reason="STOP")])))
         with self.assertRaises((ValueError,RuntimeError)):
             O.run_gemini(job,result,dict(gcfg,overwrite=True),paths,client=bad)
 

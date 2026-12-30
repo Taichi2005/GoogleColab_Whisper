@@ -36,9 +36,9 @@ class FormTests(unittest.TestCase):
         cls.validate=staticmethod(cls.ns["prepare_form_config"])
     def test_original_params_unchanged(self):
         old=param_map(OLD); new=param_map(FORM)
-        self.assertEqual(set(new),set(old)|{"plan_only"})
+        self.assertEqual(set(new),set(old)|{"plan_only","gemini_custom_model"})
         for k,v in old.items():
-            self.assertEqual(new[k],v,k)
+            if k != "gemini_model": self.assertEqual(new[k],v,k)
         self.assertEqual(new["plan_only"],(False,'{type:"boolean"}'))
         presets=ast.literal_eval(new["model_preset"][1])
         self.assertEqual(len(presets),20)
@@ -49,11 +49,23 @@ class FormTests(unittest.TestCase):
         expected=next(n.value for n in old_ast.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=="config" for t in n.targets))
         keys={k.arg for k in expected.keywords}
         self.assertEqual(set(self.default),keys)
-        self.assertEqual(self.default,{k:old[k][0] for k in keys})
+        self.assertEqual(self.default,{**{k:old[k][0] for k in keys},"gemini_model":"gemini-helium"})
         self.assertTrue(self.ns["form_validated"])
         self.assertFalse(self.default["gemini_enabled"])
         self.assertFalse(self.default["allow_cpu"])
         self.assertFalse(self.default["overwrite"])
+    def test_gemini_options_and_override(self):
+        model_specs=param_map(FORM)
+        self.assertEqual(ast.literal_eval(model_specs["gemini_model"][1]),["gemini-helium","gemini-4-neon","gemini-4-carbon","gemini-4-hydrogen","gemini-3.8-flash","gemini-3.5-flash-lite","gemini-flash-latest"])
+        for model in ast.literal_eval(model_specs["gemini_model"][1]):
+            cfg=self.validate(dict(self.default,gemini_enabled=True,gemini_model=model,gemini_custom_model="  "))
+            self.assertEqual(cfg["gemini_model"],model)
+            self.assertNotIn("gemini_custom_model",cfg)
+        cfg=self.validate(dict(self.default,gemini_enabled=True,gemini_custom_model=" gemini-future-model "))
+        self.assertEqual(cfg["gemini_model"],"gemini-future-model")
+        self.assertNotIn("gemini_custom_model",cfg)
+        self.assertEqual(self.validate(dict(self.default,gemini_model="gemini-flash-latest"))["gemini_model"],"gemini-flash-latest")
+        with self.assertRaises(ValueError): self.validate(dict(self.default,gemini_custom_model=42))
     def test_all_models_selectable(self):
         for p in param_map(FORM)["model_preset"][1].strip("[]").replace('"','').split(","):
             with self.subTest(model=p):

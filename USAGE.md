@@ -1,6 +1,6 @@
 # 📖 詳細な使い方ガイド - KoeFlux ASR
 
-このガイドでは、KoeFlux ASR（旧 GoogleColab_Whisper）の旧ノートブックの詳しい使い方を説明します。最新の20プリセット統合版は[READMEのクイックスタート](README.md#クイックスタート)をご覧ください。
+このガイドでは、KoeFlux ASR（旧 GoogleColab_Whisper）の旧ノートブックの詳しい使い方を説明します。最新の20プリセット統合版は[READMEのクイックスタート](README.md#クイックスタート)をご覧ください。 **現行のGPU/TPU版のGemini設定については、[第6章](#6-gemini-ai統合の使い方)を参照してください。** それ以外の古い設定例は歴史的資料であり、新版のフォームや依存関係とは異なります。
 
 ---
 
@@ -148,13 +148,15 @@ use_vad_filter = True
 vad_min_silence_duration_ms = 200  # 200ms以上の無音を区切りに
 ```
 
-#### Gemini設定（オプション）
+#### Gemini設定（旧ノートブックの歴史的設定例）
+
+> 現行版では初期OFF、Colab Secret `GEMINI_API_KEY` のみを利用します。旧例のようにAPIキーをセルへ直接記入しないでください。[現行の設定](#6-gemini-ai統合の使い方)を参照。
 
 ```python
 # Gemini処理を有効化
 enable_gemini_processing = True
 gemini_api_key = "YOUR_API_KEY_HERE"  # Google AI Studioで取得
-gemini_model = "gemini-flash-latest"  # 推奨モデル
+gemini_model = "gemini-flash-latest"  # 当時の旧版設定（現行の既定値ではありません）
 output_gemini_dir = "/content/drive/MyDrive/Whisper_Transcripts/gemini_outputs"
 
 # プロンプト例
@@ -771,84 +773,49 @@ vad_min_silence_duration_ms = 300
 
 ## 6. Gemini AI統合の使い方
 
+> 以下の6.1〜6.3は現行のModern GPU・TPU版向け（2026年12月30日確認）。古いノートブックのセル・変数名とは異なります。
+
 ### 6.1 Gemini APIキーの取得
 
-1. [Google AI Studio](https://aistudio.google.com/app/apikey) にアクセス
-2. Googleアカウントでログイン
-3. **「APIキーを作成」** をクリック
-4. 生成されたキーをコピー
+1. [Google AI Studio](https://aistudio.google.com/app/apikey) でAPIキーを作成します。
+2. Colab左側の鍵アイコン（シークレット）に `GEMINI_API_KEY` を名前として登録し、対象ノートブックからのアクセスを許可します。
+3. APIキーをコード、入力ファイル、フォーム、チャットなどに直接書かないでください。
 
-### 6.2 基本設定
+### 6.2 基本設定（現行版）
 
-```python
-# Gemini処理を有効化
-enable_gemini_processing = True
+Geminiは初期状態OFFです。通常の文字起こしはGemini APIを使用しません。後処理が必要なときだけ設定フォームで `gemini_enabled` をONにし、要約・字幕翻訳・カスタム指示から選びます。
 
-# APIキーを設定
-gemini_api_key = "YOUR_API_KEY_HERE"  # ここに取得したキーを貼り付け
+| 設定項目 | 内容 |
+|---|---|
+| `gemini_enabled` | 初期OFF。ONにした場合だけ文字起こし本文をGoogle Gemini APIへ送信 |
+| `gemini_mode` | `summary` / `translate` / `custom` |
+| `gemini_model` | 既定 `gemini-helium`。下表の7選択肢から指定 |
+| `gemini_custom_model` | 空欄なら選択欄のIDを使用。入力した場合は選択欄より優先 |
+| `gemini_target_language` | 字幕の翻訳先 |
+| `gemini_prompt` | カスタム指示 |
+| `gemini_dir` | Gemini出力先（認識結果とは別のフォルダ） |
 
-# モデルを選択
-gemini_model = "gemini-flash-latest"  # 推奨
-
-# 出力先フォルダ
-output_gemini_dir = "/content/drive/MyDrive/Whisper_Transcripts/gemini_outputs"
-```
+APIエラー時に別モデルへ自動的に変更しません。正常終了していない応答や時刻の変更された字幕は保存せず、元の文字起こし結果は保持する設計です。Geminiの実API動作は新版では未検証です。
 
 ### 6.3 Geminiモデルの選び方
 
-#### 推奨モデル（用途別）
+| モデル | API ID | 標準用途 | 無料API枠 |
+|---|---|---|---|
+| **Gemini Helium（既定）** | `gemini-helium` | 普段の要約・翻訳・後処理 | あり* |
+| Gemini Neon | `gemini-4-neon` | より高度な分析 | なし（有料のみ） |
+| Gemini Carbon | `gemini-4-carbon` | 複雑な分析・推論 | なし（有料のみ） |
+| Gemini Hydrogen | `gemini-4-hydrogen` | 高速な汎用後処理 | あり* |
+| Gemini 3.8 Flash | `gemini-3.8-flash` | 旧世代の安定したFlash | あり* |
+| Gemini 3.5 Flash-Lite | `gemini-3.5-flash-lite` | 大量の軽量後処理・コスト重視 | あり* |
+| Flash最新別名 | `gemini-flash-latest` | 自動更新されるモデル別名 | 実際のモデル・プロジェクトによる |
 
-| 用途 | 推奨モデル | 理由 |
-|------|------------|------|
-| **一般的な要約** | `gemini-flash-latest` | 最新モデル、高速、低コスト |
-| **高度な分析** | `gemini-3.1-pro-preview` | 最高品質、長文対応 |
-| **大量処理** | `gemini-2.5-flash-lite` | 超高速、超低コスト |
-| **バランス型** | `gemini-2.5-flash` | 速度と品質のバランス |
+* 無料枠は利用モデル、プロジェクト、地域、割当量などの条件によります。無料利用を保証するものではありません。有料枠では入力・出力（思考トークンを含む）等に料金が発生する場合があります。固定モデルIDを推奨します。最新別名は将来のモデルに自動的に切り替わる場合があります。
 
-#### モデル詳細
+**送信内容の注意:** 無料枠では送信内容がGoogleのサービス改善に利用される場合があります。機密情報や個人情報を含む音声の文字起こしは、送信前に規約・利用条件を確認してください。
 
-##### gemini-flash-latest（最推奨）
+公式資料: [モデル一覧](https://aistudio.google.com/docs/models) / [料金](https://aistudio.google.com/docs/pricing) / [利用規約](https://aistudio.google.com/docs/terms)。
 
-```python
-gemini_model = "gemini-flash-latest"
-```
-
-**特徴**:
-- 常に最新のFlashモデル
-- 高速処理
-- コストパフォーマンス最良
-
-**推奨用途**: ほぼ全ての用途
-
----
-
-##### gemini-3.1-pro-preview
-
-```python
-gemini_model = "gemini-3.1-pro-preview"
-```
-
-**特徴**:
-- 最高品質
-- 超長文対応（200万トークン）
-- 複雑な分析が可能
-
-**推奨用途**: 学術論文、詳細分析
-
----
-
-##### gemini-2.5-flash-lite
-
-```python
-gemini_model = "gemini-2.5-flash-lite"
-```
-
-**特徴**:
-- 超高速
-- 超低コスト
-- 基本的な要約に最適
-
-**推奨用途**: 大量のファイル処理
+旧版での `gemini-flash-latest`、`gemini-3.1-pro-preview`、`gemini-2.5-flash-lite` 等は当時の選択例であり、現在の推奨設定ではありません。
 
 ---
 
@@ -1753,8 +1720,9 @@ shutil.copy(drive_output_path, "/content/drive/MyDrive/Backup/")
 #### Gemini APIの効率的な使い方
 
 1. **モデル選択**
-   - 一般的な要約: `gemini-flash-latest`
-   - 大量処理: `gemini-2.5-flash-lite`
+   - 現行版の一般的な要約: `gemini-helium`
+   - 現行版の大量処理: `gemini-3.5-flash-lite`
+   - 無料枠・料金・利用条件: [第6章](#6-gemini-ai統合の使い方)と公式料金を確認
 
 2. **プロンプトの最適化**
    - 簡潔で明確な指示

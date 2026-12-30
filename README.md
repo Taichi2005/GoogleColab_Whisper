@@ -9,7 +9,7 @@ Haas・Cohere・Whisper などGPU/CPU 20の選択肢と、TPU専用7の選択肢
 
 [![GPU / CPU Edition](https://img.shields.io/badge/Colab-GPU%20%2F%20CPU-1e8e3e?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)
 [![TPU Edition](https://img.shields.io/badge/Colab-TPU%20Edition-5367e8?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/KoeFlux_ASR_TPU.ipynb)
-[![Latest release](https://img.shields.io/github/v/release/Taichi2005/koeflux-asr?display_name=tag&include_prereleases&style=flat)](https://github.com/Taichi2005/koeflux-asr/releases/tag/modern-gpu-2026.12.30-r2)
+[![Latest release](https://img.shields.io/github/v/release/Taichi2005/koeflux-asr?display_name=tag&include_prereleases&style=flat)](https://github.com/Taichi2005/koeflux-asr/releases)
 [![MIT](https://img.shields.io/github/license/Taichi2005/koeflux-asr?style=flat)](LICENSE)
 
 [English](#overview-english) · [Modern GPU Edition](#modern-gpu-edition) · [ランタイム選択](#無料ランタイムの選び方) · [TPU専用版](#tpu専用版) · [クイックスタート](#クイックスタート) · [モデル選択](#モデル選択) · [機能一覧](#機能一覧) · [検証結果](#検証結果) · [過去のノートブック](#過去のノートブック)
@@ -34,7 +34,7 @@ KoeFlux ASR（旧 GoogleColab_Whisper）は、**Haas-ja v1.5 ONNX FP16** を標�
 | :--- | :--- | :--- |
 | Haas FP16 を初期選択。合計20種類のモデル・実行方式を選択可能。 | 4つの入力モード、4つの出力形式、任意の Gemini 処理を統合。 | 従来の Google Drive フォルダとノートブックを維持。入力ファイルは変更しない。 |
 
-**[GPU版を開く ↗](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)** · **[TPU版を開く ↗](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/KoeFlux_ASR_TPU.ipynb)** · [GPU版リリース](https://github.com/Taichi2005/koeflux-asr/releases/tag/modern-gpu-2026.12.30-r2) · [TPU版リリース](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-tpu-2026.12.29-r2)
+**[GPU版を開く ↗](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)** · **[TPU版を開く ↗](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/KoeFlux_ASR_TPU.ipynb)** · [GPU版リリース](https://github.com/Taichi2005/koeflux-asr/releases) · [TPU版リリース](https://github.com/Taichi2005/koeflux-asr/releases/tag/koeflux-tpu-2026.12.29-r2)
 
 ## Modern GPU Edition
 
@@ -50,20 +50,21 @@ KoeFlux ASR（旧 GoogleColab_Whisper）は、**Haas-ja v1.5 ONNX FP16** を標�
 | :--- | :--- | :--- | :--- |
 | モデル | 20プリセット | 20プリセット | 7プリセット |
 | 初期選択 | Haas FP16 | Haas FP16 | Granite TurboCTC TPU |
-| 検証 | 54件のオフラインQA・T4実機Haas/Cohere合格 | 既存実測記録 | TPU実機未確認 |
+| 検証 | 57件のオフラインQA・T4短音声の実機検証（詳細下記） | 既存実測記録 | TPU実機未確認 |
 
 ### Modern GPUの特色
 
 - T4での実行を対象にしたCUDA実演算チェック。GPU要件を満たさない場合は停止します。
 - モデルの依存関係を必要に応じてバックエンド別のワーカー環境に隔離し、Colabの基盤Python環境を変更しない構成。
 - 上から実行する新しいColab Form、再現性を高める独立パッケージと自己完結型ノートブック。
-- 既存のDrive階層・入力・出力設定、任意のGemini処理（初期値は無効）を維持する設計。
+- 既存のDrive階層・入力・出力設定、任意のGemini処理（初期値は無効）を維持。既定はGemini Helium、7選択肢＋任意モデルIDを指定できます。
+- CUDA 13のLinux x86_64でWhisper系を選ぶ場合のみ、CTranslate2 4.9.5用のCUDA 12.8ライブラリを隔離環境内に準備します（初回ダウンロード約595 MB、他のバックエンド・基盤PyTorchを変更しません）。
 - 意図しないCPUへの自動切替を避け、CPU対応プリセットは明示許可した場合のみ利用。
 
 [Modern GPUの利用ガイド](docs/modern-colab-guide.md) · [Release / 配布ファイル](https://github.com/Taichi2005/koeflux-asr/releases/tag/modern-gpu-2026.12.30-r2) · [QA記録](docs/modern-qa.md)
 
 > [!NOTE]
-> T4でHaas FP16とCohere 2の日本語合成音声16.2秒を認識し、各4形式の出力を検証しました。他モデル・CPU・Gemini・URL取得は新版での実機未確認です。旧GPU版とTPU版は引き続き利用できます。
+> T4・日本語合成音声16.15秒1件で、r2実機のHaas FP16、Cohere 2、Granite TurboCTC、Cohere Nanoを確認。CUDA 13でのWhisper系の初回エラーはCUDA 12互換ライブラリ不足と確認し、一時修正でWhisper Turbo・large-v3・Kotobaを処理できました。現行r3候補そのものでもWhisper TurboはT4で成功（認識・保存0.92秒、ピーク955 MiB、4形式出力）。さらに同じr3でHaas FP16の68.36秒合成音声（三分割、4形式出力）と再実行スキップ・出力ハッシュ一致を確認しました。[QA記録](docs/modern-qa.md)。Gemini実API・TPU実機・長時間/URL入力は未検証です。
 
 ## 無料ランタイムの選び方
 
@@ -77,7 +78,7 @@ KoeFlux ASR（旧 GoogleColab_Whisper）は、**Haas-ja v1.5 ONNX FP16** を標�
 | メモリ | 16 GB GDDR6 | 16 GiB HBM |
 | メモリ帯域幅（公称） | 約320 GB/s | 800 GB/s |
 | ランタイム | CUDA / ONNX Runtime / CTranslate2 等 | TorchTPU / BF16 |
-| KoeFlux での実機検証 | Modern版のHaas FP16 / Cohere 2を確認済み | TPUの割当不可、モデル推論未確認 |
+| KoeFlux での実機検証 | r2 Haas FP16 / Cohere 2 / Granite / Cohere Nano、Whisper系は一時修正で確認 | TPUの割当不可、モデル推論未確認 |
 | 無料枠でのおすすめ | **まずはこちら** | **実験・比較に** |
 
 理論演算性能は約3.0倍、帯域幅は約2.5倍ですが、FP16とBF16のピーク値の比較にすぎません。モデル、バッチ、入出力、コンパイルやデコードにより実際の速度は変わります。Colabの無料・有料枠とも割当は空き状況に依存し、無料枠での利用を保証するものではありません。
@@ -132,7 +133,7 @@ Kitsuneは非商用利用に限られます。Haas ONNX、GGUF/speech.cpp、CUDA
 3. 環境確認セルで実際のTPUテンソル演算が成功することを確認。失敗した場合は停止し、CPU/GPUへの自動切り替えはしません。
 4. Driveをマウントし、入力、モデル、出力を選択して実行。
 
-既存の `MyDrive/Colab/Whisper_Transcripts/` 階層と4入力モードを維持。TXT、時刻付きTXT、SRT、JSON（処理メタデータ）、全形式出力の5選択と任意のGeminiを利用できます。TPU版のタイムスタンプは認識クリップの実際の境界に基づくため、単語単位ではありません。faster-whisperのVAD・ビーム探索へのフォールバックは行いません。
+既存の `MyDrive/Colab/Whisper_Transcripts/` 階層と4入力モードを維持。TXT、時刻付きTXT、SRT、JSON（処理メタデータ）、全形式出力の5選択と任意のGeminiを利用できます。TPU版のタイムスタンプは認識クリップの実際の境界に基づくため、単語単位ではありません。faster-whisperのVAD・ビーム探索へのフォールバックは行いません。Gemini選択フォームもGPU版と同じ7モデル＋任意ID（既定Helium・初期OFF）です。TPU本体の実機検証は未完了です。
 
 <details>
 <summary>TPU環境・ハードウェア・検証条件</summary>
@@ -290,7 +291,19 @@ RTFxは音声長を推論時間で割った倍率で、個別ファイルの待�
 - 長時間音声：区間に分け、元の音声の時間軸を維持。Haas は最大30秒の区間で処理。
 - 精度・量子化設定：Haas FP16 は auto / float16、INT8 は auto / int8 を利用。他モデルは対応設定を変更可能。
 - VAD・無音区間・ビーム探索など：対応するモデルのみで使用可能。
-- Gemini：要約・字幕翻訳・カスタム処理。初期値は無効で、有効にした場合だけ文字起こし結果を API へ送信します。
+- Gemini：要約・字幕翻訳・カスタム処理。初期値は無効で、有効にした場合だけ文字起こし本文をGoogle Gemini APIへ送信します。任意IDを入力した場合は選択欄より優先し、別モデルへの自動フォールバックは行いません。
+
+| Gemini選択肢 | API ID | 位置づけ・無料枠 |
+| :--- | :--- | :--- |
+| **Helium（既定）** | `gemini-helium` | 新しい汎用モデル・無料枠あり* |
+| Neon | `gemini-4-neon` | 高度な分析・有料のみ |
+| Carbon | `gemini-4-carbon` | 複雑な推論・有料のみ |
+| Hydrogen | `gemini-4-hydrogen` | 汎用・無料枠あり* |
+| 3.8 Flash | `gemini-3.8-flash` | 安定Flash・無料枠あり* |
+| 3.5 Flash-Lite | `gemini-3.5-flash-lite` | 大量処理向け・無料枠あり* |
+| Flash最新別名 | `gemini-flash-latest` | 自動更新別名・利用枠は実モデル等に依存 |
+
+* 無料枠・利用可否・料金はAPIキーのプロジェクトの条件に従います。無料利用は保証しません。固定IDを推奨。公式[モデル一覧](https://aistudio.google.com/docs/models)・[料金](https://aistudio.google.com/docs/pricing)（2026-12-30確認）。
 
 ## 検証結果
 
@@ -337,7 +350,7 @@ RTFxは音声長を推論時間で割った倍率で、個別ファイルの待�
 
 - **GPU・容量**：初回はモデル取得が必要です。Colab の GPU 割当、利用時間、ネットワーク速度は保証されません。
 - **URL**：権利者の許可があり、利用規約上取得可能なコンテンツだけを対象にしてください。サービスの仕様やアクセス制限により取得できない場合があります。認証・アクセス制限の回避機能ではありません。
-- **Gemini**：利用する場合のみ Colab シークレットに `GEMINI_API_KEY` を登録し、アクセスを許可してください。機密情報を送信する前に確認し、料金・利用制約を考慮してください。字幕翻訳では時間軸・連番も検証します。
+- **Gemini**：利用する場合のみ Colab シークレットに `GEMINI_API_KEY` を登録してください。無料枠の送信内容はGoogleのサービス改善に使われる場合があります。機密情報を送信する前に[利用規約](https://aistudio.google.com/docs/terms)・料金条件を確認してください。正常終了しない応答や時刻・連番が変化した字幕は保存せず、認識結果を保持する設計です。
 - **Haas の実行環境**：FP16 は CUDA 12 用 ORT GPU 1.26.0 または CUDA 13 用 GPU 1.32.0、INT8 は ORT CPU 1.26.0。公式 NumPy CPU デコーダーを使用します。
 
 ## 過去のノートブック

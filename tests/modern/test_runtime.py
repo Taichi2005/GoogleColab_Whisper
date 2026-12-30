@@ -42,6 +42,48 @@ class IsolationQA(unittest.TestCase):
             self.assertTrue(plan["group"])
             if preset=="haas-ja-v1.5": self.assertEqual(plan["ort"],["onnxruntime-gpu","1.32.0"])
             if preset=="haas-ja-v1.5-int8": self.assertEqual(plan["ort"],["onnxruntime","1.26.0"])
+    def test_ct2_cuda12_sidecar_only_linux_gpu_cuda13_whisper(self):
+        with patch.object(L.sys,"platform","linux"),patch.object(L.platform,"machine",return_value="x86_64"):
+            for model in L.PRESET_GROUP:
+                plan=L.dependency_plan(dict(model_preset=model),BASE)
+                self.assertEqual(bool(plan["ct2_cuda12"]),L.PRESET_GROUP[model]=="whisper")
+            plan=L.dependency_plan(dict(model_preset="whisper-large-v3-turbo"),dict(BASE,cuda="12.6"))
+            self.assertEqual(plan["ct2_cuda12"],[])
+            plan=L.dependency_plan(dict(model_preset="whisper-large-v3-turbo"),dict(BASE,device="cpu"))
+            self.assertEqual(plan["ct2_cuda12"],[])
+            with patch.object(L.platform,"machine",return_value="aarch64"),self.assertRaises(RuntimeError):
+                L.dependency_plan(dict(model_preset="whisper-large-v3-turbo"),BASE)
+        with patch.object(L.sys,"platform","win32"):
+            self.assertEqual(L.dependency_plan(dict(model_preset="whisper-large-v3-turbo"),BASE)["ct2_cuda12"],[])
+
+    def test_ct2_sidecar_hashed_install_and_child_env(self):
+        with patch.object(L.sys,"platform","linux"),patch.object(L.platform,"machine",return_value="x86_64"):
+            plan=L.dependency_plan(dict(model_preset="whisper-large-v3-turbo"),BASE)
+        with tempfile.TemporaryDirectory() as tmp,patch.object(L,"_pip") as pip:
+            work=Path(tmp); python=work/"venv/bin/python"
+            L._install_dependencies(python,plan,BASE,work,{})
+            args=pip.call_args_list[-1].args[1]
+            self.assertEqual(args[:2],["--target",work/"venv/ct2_cuda12"])
+            self.assertIn("--require-hashes",args); self.assertIn("--no-deps",args); self.assertIn("--only-binary=:all:",args)
+            pinned=Path(args[-1]).read_text()
+            for name,version,digest in L.CT2_CUDA12_WHEELS:
+                self.assertIn(f"{name}=={version} --hash=sha256:{digest}",pinned)
+            target=work/"venv/ct2_cuda12"
+            for rel in L.CT2_CUDA12_SONAMES:
+                lib=target/rel; lib.parent.mkdir(parents=True,exist_ok=True); lib.write_bytes(b"fixture")
+            dists=[types.SimpleNamespace(metadata={"Name":n},version=v) for n,v,_ in L.CT2_CUDA12_WHEELS]
+            env={"LD_LIBRARY_PATH":"/base/lib"}
+            with patch.object(L.md,"distributions",return_value=dists),patch.object(L,"_stream") as probe:
+                child=L._ct2_worker_env(python,plan,work,env)
+                self.assertEqual(env,{"LD_LIBRARY_PATH":"/base/lib"})
+                self.assertEqual(child["LD_LIBRARY_PATH"],os.pathsep.join([str(target/"nvidia/cublas/lib"),str(target/"nvidia/cuda_runtime/lib"),"/base/lib"]))
+                probe.assert_called_once()
+                self.assertTrue(all(n in probe.call_args.args[0] for n in L.CT2_CUDA12_SONAMES))
+                (target/L.CT2_CUDA12_SONAMES[-1]).unlink()
+                with self.assertRaises(RuntimeError): L._ct2_worker_env(python,plan,work,env)
+            with patch.object(L.md,"distributions",return_value=[]),self.assertRaises(RuntimeError):
+                L._ct2_worker_env(python,plan,work,env)
+            self.assertEqual(L._ct2_worker_env(python,dict(plan,ct2_cuda12=[]),work,env),env)
     def test_haas_vad_no_cpu_ort_wheel(self):
         plan=L.dependency_plan(dict(model_preset="haas-ja-v1.5",use_vad_filter=True),BASE)
         self.assertEqual(plan["no_deps"],["faster-whisper==1.2.1"])
