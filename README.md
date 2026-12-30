@@ -12,7 +12,7 @@ Haas・Cohere・Whisper などGPU/CPU 20の選択肢と、TPU専用7の選択肢
 [![Latest release](https://img.shields.io/github/v/release/Taichi2005/koeflux-asr?display_name=tag&include_prereleases&style=flat)](https://github.com/Taichi2005/koeflux-asr/releases)
 [![MIT](https://img.shields.io/github/license/Taichi2005/koeflux-asr?style=flat)](LICENSE)
 
-[English](#overview-english) · [Modern GPU Edition](#modern-gpu-edition) · [ランタイム選択](#無料ランタイムの選び方) · [TPU専用版](#tpu専用版) · [クイックスタート](#クイックスタート) · [モデル選択](#モデル選択) · [機能一覧](#機能一覧) · [検証結果](#検証結果) · [過去のノートブック](#過去のノートブック)
+[English](#overview-english) · [Modern GPU Edition](#modern-gpu-edition) · [ランタイム選択](#無料ランタイムの選び方) · [TPU専用版](#tpu専用版) · [長時間講義の実測](#長時間講義の実測) · [クイックスタート](#クイックスタート) · [モデル選択](#モデル選択) · [機能一覧](#機能一覧) · [検証結果](#検証結果) · [過去のノートブック](#過去のノートブック)
 
 </div>
 
@@ -20,11 +20,11 @@ Haas・Cohere・Whisper などGPU/CPU 20の選択肢と、TPU専用7の選択肢
 
 ## Overview (English)
 
-> **2026-12-30 · Hardware QA update:** T4 GPU and v5e-1 TPU tested. All seven TPU presets produced TXT, timed TXT, SRT and JSON; the default Granite TurboCTC processed 5 min 4.704 s of repeated synthetic Japanese speech in 21.48 s (ASR + save). [Detailed reproducible QA](docs/modern-qa.md#post-release-tpu-v5e-1-hardware-qa-2026-12-30). Real lectures, v6e-1 and TPU Drive/URL ingestion have not been verified.
+> **2026-12-30 · Real lecture benchmark:** On a Colab v5e-1 TPU, Granite TurboCTC transcribed eight Japanese lecture recordings (11 h 13 min 39 s total) in 6 min 7 s across two Drive batches (~110× real time, measured wall time; cache-dependent). All seven TPU presets were tested on real lecture excerpts; three engines were tested on a complete lecture. Forty non-empty ASR output files were verified, and eight Gemini post-processing outputs were saved using a free-tier API project. Four lectures remained unsummarized after HTTP 503 errors. See [long-form benchmark](#長時間講義の実測). No human-verified real-lecture CER, same-condition T4 comparison, TPU URL test or v6e-1 hardware test is claimed.
 
 **KoeFlux ASR** is a Japanese-first automatic speech recognition (ASR) and speech-to-text notebook for Google Colab. It is a practical Whisper alternative for transcribing Japanese audio and video, with 20 selectable GPU/CPU model/runtime presets and a separate 7-preset TPU edition, including Haas-ja v1.5, Cohere Transcribe 2, Whisper, KLab ASR, Kanaria, Kitsune, IBM Granite TurboCTC and NVIDIA Parakeet. Use Google Drive or permitted URL sources, generate TXT, timed TXT, SRT subtitles and JSON processing metadata, and optionally summarize or translate results with Gemini. Speech recognition itself does not require a paid API key.
 
-**Quick start:** [Open in Google Colab](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb), select a GPU runtime, run source setup, choose and run the settings form, then run transcription (Drive mounts only if required). Haas ONNX FP16 is the Japanese-first default. Use T4 + Haas FP16 for practical Japanese transcription; try the v5e-1 TPU edition for experimental inference and Granite TurboCTC as a speed-oriented candidate (all seven presets passed a synthetic Japanese speech smoke test on real v5e-1 hardware; Granite processed 304.704 s of repeated synthetic speech in 21.48 s of ASR + save, excluding preparation). CPU/GPU requirements and individual model licenses apply; the additional experimental presets have limited verification and are not all tested end-to-end in Colab.
+**Quick start:** [Open in Google Colab](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb), select a GPU runtime, run source setup, choose and run the settings form, then run transcription (Drive mounts only if required). Haas ONNX FP16 is the Japanese-first default. Use T4 + Haas FP16 for practical Japanese transcription; try the v5e-1 TPU edition for experimental inference and Granite TurboCTC for high-throughput Japanese lecture transcription or Cohere Transcribe 2 when recognition quality is prioritized (based on the limited real-lecture comparison below, without a human reference transcript). CPU/GPU requirements and individual model licenses apply; the additional experimental presets have limited verification and are not all tested end-to-end in Colab.
 
 Formerly known as **GoogleColab_Whisper** / GoogleColab Whisper. The earlier rebrand changed headings and badges; Modern GPU uses modular code with isolated backends while retaining all 20 presets. Existing notebook filenames, Google Drive folder structure, releases and commit history are retained.
 
@@ -37,6 +37,8 @@ KoeFlux ASR（旧 GoogleColab_Whisper）は、**Haas-ja v1.5 ONNX FP16** を標�
 | Haas FP16 を初期選択。合計20種類のモデル・実行方式を選択可能。 | 4つの入力モード、4つの出力形式、任意の Gemini 処理を統合。 | 従来の Google Drive フォルダとノートブックを維持。入力ファイルは変更しない。 |
 
 **[GPU版を開く ↗](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/Whisper_Cohere_Unified.ipynb)** · **[TPU版を開く ↗](https://colab.research.google.com/github/Taichi2005/koeflux-asr/blob/main/notebooks/KoeFlux_ASR_TPU.ipynb)** · [GPU版リリース](https://github.com/Taichi2005/koeflux-asr/releases) · [TPU版を含む最新r3リリース](https://github.com/Taichi2005/koeflux-asr/releases/tag/modern-gpu-2026.12.30-r3)
+
+> **NEW · TPU実講義ベンチマーク（2026-12-30）**<br> v5e-1で8本・総計11時間13分の日本語講義を6分07秒で書き起こし。全7モデルの講義区間比較、3モデルの長時間処理、Gemini無料枠の8成果物を検証しました。キャッシュ状態などの条件を含む[詳しい実測表](#長時間講義の実測)。
 
 ## Modern GPU Edition
 
@@ -66,9 +68,9 @@ KoeFlux ASR（旧 GoogleColab_Whisper）は、**Haas-ja v1.5 ONNX FP16** を標�
 [Modern GPUの利用ガイド](docs/modern-colab-guide.md) · [Release / 配布ファイル](https://github.com/Taichi2005/koeflux-asr/releases/tag/modern-gpu-2026.12.30-r3) · [QA記録](docs/modern-qa.md)
 
 > [!NOTE]
-> T4・日本語合成音声16.15秒1件で、r2実機のHaas FP16、Cohere 2、Granite TurboCTC、Cohere Nanoを確認。CUDA 13でのWhisper系の初回エラーはCUDA 12互換ライブラリ不足と確認し、一時修正でWhisper Turbo・large-v3・Kotobaを処理できました。現行r3そのものでもWhisper TurboはT4で成功（認識・保存0.92秒、ピーク955 MiB、4形式出力）。さらに同じr3でHaas FP16の68.36秒合成音声（三分割、4形式出力）と再実行スキップ・出力ハッシュ一致を確認しました。VADを有効にした同音声でも16発話区間・全16文・4形式出力を確認しました。Kitsune P-0.3Bも短音声で処理・4形式出力を確認しましたが、分割境界での誤認識・余分な末尾発話がありました。現在のT4にはVulkan ICDがなく、GGUFのVulkan推論は未確認です。Parakeet jaはColab Python 3.13の内側NeMo環境構築（ensurepip）で失敗し、認識未確認です。[QA記録](docs/modern-qa.md)。TPUの追加実測は下記を参照。実際の長時間講義・URL入力は未検証です。
+> T4・日本語合成音声16.15秒1件で、r2実機のHaas FP16、Cohere 2、Granite TurboCTC、Cohere Nanoを確認。CUDA 13でのWhisper系の初回エラーはCUDA 12互換ライブラリ不足と確認し、一時修正でWhisper Turbo・large-v3・Kotobaを処理できました。現行r3そのものでもWhisper TurboはT4で成功（認識・保存0.92秒、ピーク955 MiB、4形式出力）。さらに同じr3でHaas FP16の68.36秒合成音声（三分割、4形式出力）と再実行スキップ・出力ハッシュ一致を確認しました。VADを有効にした同音声でも16発話区間・全16文・4形式出力を確認しました。Kitsune P-0.3Bも短音声で処理・4形式出力を確認しましたが、分割境界での誤認識・余分な末尾発話がありました。現在のT4にはVulkan ICDがなく、GGUFのVulkan推論は未確認です。Parakeet jaはColab Python 3.13の内側NeMo環境構築（ensurepip）で失敗し、認識未確認です。[QA記録](docs/modern-qa.md)。TPUの長時間講義の追加実測は下記を参照。T4での実際の長時間講義・URL入力は未検証です。
 
-> **公開後のGemini実API検証（2026-12-30）**：無料枠の `gemini-3.8-flash` で合成音声の要約をエンドツーエンドで保存できました。同じ版の後処理関数とSDKで英語字幕翻訳（4区間の連番・時刻一致）とカスタム指示の保存を確認。翻訳の初回統合試行は失敗し、元の4出力は保持されました。`gemini-helium` はモデル情報取得に成功した一方、生成時にHTTP 503（混雑）が発生しました。混雑時は手動で3.8 Flashを選択できます。Geminiは初期OFFのままです。[追加QA記録](docs/modern-qa.md#post-release-gemini-api-smoke-2026-12-30)
+> **公開後のGemini実API検証（2026-12-30）**：無料枠の `gemini-3.8-flash` で合成音声の要約をエンドツーエンドで保存できました。同じ版の後処理関数とSDKで英語字幕翻訳（4区間の連番・時刻一致）とカスタム指示の保存を確認。翻訳の初回統合試行は失敗し、元の4出力は保持されました。`gemini-helium` はモデル情報取得に成功した一方、生成時にHTTP 503（混雑）が発生しました。その後の長時間講義ではHeliumも生成に成功し、一方で複数モデルのHTTP 503を確認しました。詳細は[長時間講義の実測](#長時間講義の実測)。Geminiは初期OFFのままです。[追加QA記録](docs/modern-qa.md#post-release-gemini-api-smoke-2026-12-30)
 
 ## 無料ランタイムの選び方
 
@@ -82,7 +84,7 @@ KoeFlux ASR（旧 GoogleColab_Whisper）は、**Haas-ja v1.5 ONNX FP16** を標�
 | メモリ | 16 GB GDDR6 | 16 GiB HBM |
 | メモリ帯域幅（公称） | 約320 GB/s | 800 GB/s |
 | ランタイム | CUDA / ONNX Runtime / CTranslate2 等 | TorchTPU / BF16 |
-| KoeFlux での実機検証 | r3 Haas FP16 / Whisper Turbo / Kitsune P-0.3B、r2・暫定修正の追加記録あり | r3 全7プリセット成功、Graniteの約5分音声も確認 |
+| KoeFlux での実機検証 | r3 Haas FP16 / Whisper Turbo / Kitsune P-0.3B、r2・暫定修正の追加記録あり | r3 全7プリセット成功、Graniteで実講義8本・約11時間を処理 |
 | 無料枠でのおすすめ | **まずはこちら** | **TPUが割り当てられたらこちら** |
 
 理論演算性能は約3.0倍、帯域幅は約2.5倍ですが、FP16とBF16のピーク値の比較にすぎません。モデル、バッチ、入出力、コンパイルやデコードにより実際の速度は変わります。Colabの無料・有料枠とも割当は空き状況に依存し、無料枠での利用を保証するものではありません。
@@ -90,8 +92,8 @@ KoeFlux ASR（旧 GoogleColab_Whisper）は、**Haas-ja v1.5 ONNX FP16** を標�
 | 目的 | T4 GPU版 | v5e-1 TPU版 |
 | :--- | :--- | :--- |
 | まず使う・バランス | **`haas-ja-v1.5`** (FP16、既定) | **`granite-turboctc-tpu`** (BF16、既定・実機確認済み) |
-| 日本語精度を重視 | `haas-ja-v1.5` | `cohere2-tpu` / `whisper-large-v3-tpu`（比較候補） |
-| 短時間で大量処理する候補 | `granite-turboctc` / `whisper-large-v3-turbo` | `granite-turboctc-tpu`（5分音声の実測あり） |
+| 日本語精度を重視 | `haas-ja-v1.5` | `cohere2-tpu`（講義の定性比較で有力） |
+| 短時間で大量処理する候補 | `granite-turboctc` / `whisper-large-v3-turbo` | `granite-turboctc-tpu`（8本の長時間講義で実測済み） |
 | 詳細なタイムスタンプ | `cohere2` | TPU版はクリップ境界単位 |
 
 T4のHaas ONNX FP16は、エンコーダーをCUDAで実行し、公式NumPyデコーダーをCPUで処理します。T4上の前版実測では同じ16.15秒の合成日本語音声でHaasが0.78秒、Cohereが2.94秒（認識・保存、モデル準備除外）。これは短い1音源の確認で、他モデルや長時間音声の順位ではありません。Granite TurboCTCは470Mの非自己回帰CTCで並列処理の有力候補のため、TPU版の既定値に採用しました。言語は自動認識します。v5e-1実機で全7モデルが動作しましたが、T4/TPU間の同条件実測比較は未実施で、最速・最高精度を保証しません。Whisper Turboも選択可能です。
@@ -114,7 +116,7 @@ TPU Edition はTPU専用ノートブックです。既存のGPU/CPU統合版を�
 | 選択肢 | 20プリセット | 7プリセット |
 | 標準 | Haas-ja v1.5 ONNX FP16 | Granite TurboCTC TPU |
 | ランタイム | CUDA GPU / 一部CPU | TPU v5e-1 / v6e-1（可視1デバイス） |
-| 検証状況 | 下記GPU/CPU実測記録 | 独立QA＋v5e-1実機で7/7成功、36出力検証済み |
+| 検証状況 | 下記GPU/CPU実測記録 | 独立QA＋v5e-1実機で7/7成功、合成36出力・実講義40出力検証済み |
 
 ### TPU版のモデル
 
@@ -151,9 +153,95 @@ Kitsuneは非商用利用に限られます。Haas ONNX、GGUF/speech.cpp、CUDA
 Graniteは66.240秒（3クリップ）を9.66秒、304.704秒（12クリップ、92文）を21.48秒で認識・保存。後者は準備を含む計測25.52秒、認識・保存の実時間比は約14.2倍です。既存出力を上書きしない再実行も4ファイルのSHA-256一致で確認しました。
 
 > [!IMPORTANT]
-> 実測は合成音声の限定的なスモーク試験です。CERは句読点・空白・数字表記を正規化した文字誤り率で、精度の一般評価ではありません。モデル準備・初回コンパイル・キャッシュ状態の違いがあり、表は定常速度の順位ではありません。5分の実測から90分を単純換算すると認識・保存は約6分21秒（初期準備別）ですが、実際の講義・長時間連続処理・Drive/URL/Geminiを含むTPU処理は未検証です。v6e-1も未検証です。
+> 実測は合成音声の限定的なスモーク試験です。CERは句読点・空白・数字表記を正規化した文字誤り率で、精度の一般評価ではありません。モデル準備・初回コンパイル・キャッシュ状態の違いがあり、表は定常速度の順位ではありません。この合成音声の結果は初期スモーク試験として残しています。長時間講義・Drive入力・追加Gemini処理は後述の実講義検証を参照してください。TPU URL入力とv6e-1は未検証です。
 
 [全測定条件・結果・SHA-256・制約を確認する](docs/modern-qa.md#post-release-tpu-v5e-1-hardware-qa-2026-12-30) · [検証対象のr3リリース](https://github.com/Taichi2005/koeflux-asr/releases/tag/modern-gpu-2026.12.30-r3)
+
+### 長時間講義の実測
+
+**2026-12-30 · リリース r3 / Google Colab v5e-1 実機 / BF16**
+
+| 総音声時間 | Granite 一括処理 | 実時間比 | ASR出力 |
+| :---: | :---: | :---: | :---: |
+| **11時間13分39秒** | **6分07秒** | **約110倍速** | **40 / 40 非空** |
+
+実際の日本語講義8本（約62〜109分）をGoogle Driveから読み込み、既定のGranite TurboCTCで処理しました。追加2モデルでも同じ講義1本を最後まで処理。認識は `tpu:0` / BF16、CPUへの認識フォールバックなし。音声抽出・ファイル入出力等の前後処理にはCPUも使用します。
+
+#### 長時間バッチ処理
+
+| 検証 | ファイル数 | 音声合計 | 計測時間 | 実時間比 |
+| :--- | ---: | ---: | ---: | ---: |
+| 初回バッチ | 3 | 4時間14分15.576秒 | 242.74秒 | 62.85× |
+| 追加バッチ | 5 | 6時間59分22.992秒 | 124.60秒 | 201.95× |
+| **合計** | **8** | **11時間13分38.568秒** | **367.34秒** | **110.03×** |
+
+追加バッチでは既存3件を上書きせずスキップし、新規5件すべて成功。8件×4形式の32ファイルと追加2モデル×4形式（合計40ファイル）を確認。TXT/SRTの正規化本文一致、字幕時刻の単調性、処理メタデータ、既存出力のSHA-256不変を確認しました。
+
+> [!NOTE]
+> 計測時間は2回のバッチ実測の合算です。モデル準備・TPUコンパイル・キャッシュ状態・Drive I/Oの影響を受けます。平均値を90分に単純換算すると約49秒ですが、初回実行や別音源での実績・所要時間を保証するものではありません。Gemini後処理の時間は含みません。
+
+#### 同一の約62分の講義で3モデルを比較
+
+| モデル | 実測時間 | 計測範囲 | 実時間比 | 用途の目安 |
+| :--- | ---: | :--- | ---: | :--- |
+| **Granite TurboCTC** | **17.75秒** | 準備済み・認識＋保存 | 209.2× | 既定・高速な一括処理 |
+| Kitsune P-0.1B | 1分50.02秒 | 単体処理・準備込み | 33.76× | 小型・速度優先候補 |
+| Cohere Transcribe 2 | 12分03.66秒 | 単体処理・準備込み | 5.13× | 文脈・固有語の精度優先候補 |
+
+比較対象の音声長は約3,714秒。全3モデルで4形式の保存に成功。Graniteの準備時間はこの行に含まれないため、厳密な同条件エンドツーエンドの速度順位ではありません。
+
+#### 全7モデル・24区間の実講義比較
+
+8本から各3箇所（10%・50%・90%付近）、計24区間・643.95秒を抽出。Graniteの全長出力を基準候補とし、追加6モデルで144/144推論成功、計168モデル・区間の出力を比較しました。
+
+| モデル | 準備（秒） | 24区間の推論（秒） | Cohereとの文字列差* | 観察 |
+| :--- | ---: | ---: | ---: | :--- |
+| Granite TurboCTC | — | — | 25.31% | 全長出力を利用、速度・精度のバランス |
+| Cohere Transcribe 2 | 11.92 | 149.36 | 基準 | 文脈・専門用語が自然な例が多い |
+| Whisper large-v3-turbo | 4.81 | 61.57 | 51.02% | 一部で長い語句反復を観察 |
+| Whisper large-v3 | 9.46 | 148.61 | 28.47% | 文脈の誤認識例あり |
+| Kitsune P-0.3B | 2.78 | 63.77 | 29.95% | 小型・一部省略あり |
+| Kitsune P-0.1B | 0.81 | 6.24 | 34.71% | 高速、発話の省略例あり |
+| Kitsune P-0.05B | 0.67 | 3.50 | 44.30% | 最小構成、発話の省略例あり |
+
+\* **CER（正解文字誤り率）ではありません。** Cohereの正規化出力2,691文字を比較基準とした編集距離の割合で、Cohere自体にも誤認識があります。Graniteの区間推論は別途計時していません。各モデルの準備・コンパイル状態が異なります。人手で正解を書き起こした評価データは使用していないため、正確な認識率や最高精度の断定はできません。講義の文脈や用語の定性的な比較から、速度重視ならGranite、精度優先ならCohereを推奨します。
+
+#### Gemini 無料枠での後処理実測
+
+保存済み文字起こしに対してr3のGemini後処理関数を直接実行。認識処理とは計測を分離しています。同じ講義の要約で3モデルを比較し、別の講義・カスタム指示・字幕翻訳も試験しました。
+
+| モデル | 同じ講義の要約 | その他の成功 | 結果 |
+| :--- | ---: | :--- | :--- |
+| **Gemini Helium（既定）** | **60.25秒** | 別3講義の要約・詳細ノート・字幕翻訳 | 6件成功 / 1件 HTTP 503 |
+| Gemini Hydrogen | 39.02秒 | — | 1件成功 / 1件 HTTP 503 |
+| Gemini 3.5 Flash-Lite | 4.96秒 | — | 1件成功 / 1件 HTTP 503 |
+| Gemini 3.8 Flash | — | — | 1件 HTTP 503 |
+
+<details>
+<summary>Gemini 成功8件の内訳・計測値</summary>
+
+| 処理 | 時間（秒） | 入力トークン | 出力トークン |
+| :--- | ---: | ---: | ---: |
+| Helium・講義A 要約 | 60.25 | 8,848 | 1,416 |
+| Hydrogen・講義A 要約 | 39.02 | 8,848 | 1,296 |
+| Flash-Lite・講義A 要約 | 4.96 | 9,486 | 937 |
+| Helium・講義A 詳細ノート | 79.27 | 8,891 | 6,215 |
+| Helium・英語字幕翻訳（6区間） | 45.61 | 688 | 674 |
+| Helium・講義B 要約 | 61.57 | 11,058 | 1,684 |
+| Helium・講義C 要約 | 154.26 | 11,919 | 1,727 |
+| Helium・講義D 要約 | 16.73 | 5,715 | 1,014 |
+
+</details>
+
+**実講義4本の全長要約を保存。** 計8成果物は非空で、6区間の英語字幕は連番・時刻一致を確認しました。4本はAPIのHTTP 503発生後に追加要約を中止したため未生成です。503はサービス側の利用不可を示すもので、TPU故障や無料枠超過を断定するものではありません。認識済みの40出力は全件保持。すべて無料枠のプロジェクトでの試験であり、可用性や将来の無料提供を保証するものではありません。
+
+| おすすめ設定 | プリセット | Gemini |
+| :--- | :--- | :--- |
+| **普段の講義・大量処理** | `granite-turboctc-tpu`（既定） | Helium（必要時のみON） |
+| **専門用語・精度を優先** | `cohere2-tpu` | Helium（必要時のみON） |
+| **短い要約を高速に生成** | Granite / Cohere | Flash-Lite（混雑時を除く） |
+
+検証対象：[r3固定リリース](https://github.com/Taichi2005/koeflux-asr/releases/tag/modern-gpu-2026.12.30-r3)・コミット `bbd8ced77aacde90e82888eb7615fb75e9992159`、TPU Notebook SHA-256 `d7a3c45b3c5fe8a99cadedce896063b126a6aa7a814f845c1b3dcd01b5ba8902`。実際の講義音声・文字起こし本文・APIキーは公開しません。モデルの正解基準に基づく精度評価、TPUのURL入力、v6e-1、同一条件のT4対TPU速度比較は未検証です。
 
 ### TPU版の使い方
 
@@ -162,7 +250,7 @@ Graniteは66.240秒（3クリップ）を9.66秒、304.704秒（12クリップ�
 3. 環境確認セルで実際のTPUテンソル演算が成功することを確認。失敗した場合は停止し、CPU/GPUへの自動切り替えはしません。
 4. Driveをマウントし、入力、モデル、出力を選択して実行。
 
-既存の `MyDrive/Colab/Whisper_Transcripts/` 階層と4入力モードを維持。TXT、時刻付きTXT、SRT、JSON（処理メタデータ）、全形式出力の5選択と任意のGeminiを利用できます。TPU版のタイムスタンプは認識クリップの実際の境界に基づくため、単語単位ではありません。faster-whisperのVAD・ビーム探索へのフォールバックは行いません。Gemini選択フォームもGPU版と同じ7モデル＋任意ID（既定Helium・初期OFF）です。v5e-1で全7プリセットの認識とローカル4形式保存を確認済みです。Drive入力、URL入力、TPU上のGemini後処理、v6e-1は未検証です。
+既存の `MyDrive/Colab/Whisper_Transcripts/` 階層と4入力モードを維持。TXT、時刻付きTXT、SRT、JSON（処理メタデータ）、全形式出力の5選択と任意のGeminiを利用できます。TPU版のタイムスタンプは認識クリップの実際の境界に基づくため、単語単位ではありません。faster-whisperのVAD・ビーム探索へのフォールバックは行いません。Gemini選択フォームもGPU版と同じ7モデル＋任意ID（既定Helium・初期OFF）です。v5e-1で全7プリセットの認識とローカル4形式保存、実講義のDrive単体・一括処理を確認済みです。保存済み認識結果へのGemini後処理関数も実APIで確認しました（本番フォームからの統合工程ではなく直接実行）。URL入力、v6e-1は未検証です。
 
 <details>
 <summary>TPU環境・ハードウェア・検証条件</summary>
@@ -336,7 +424,7 @@ RTFxは音声長を推論時間で割った倍率で、個別ファイルの待�
 
 ## 検証結果
 
-過去の名称変更版はドキュメント・見出し・バッジの更新でした。以下の実行結果は[高速モデル拡張版のリリース](https://github.com/Taichi2005/koeflux-asr/releases/tag/unified-speed-2026.12.29)の検証記録です（前版配布Notebook SHA-256: `661de7ad2fba21505901237f4aaec5a2490fba44a419e3135c9dfe29c83592a8`）。Modern GPU版の実測は上記のQA記録を参照してください。
+過去の名称変更版はドキュメント・見出し・バッジの更新でした。以下の実行結果は[高速モデル拡張版のリリース](https://github.com/Taichi2005/koeflux-asr/releases/tag/unified-speed-2026.12.29)の検証記録です（前版配布Notebook SHA-256: `661de7ad2fba21505901237f4aaec5a2490fba44a419e3135c9dfe29c83592a8`）。Modern GPU版の実測は上記のQA記録を、現行r3の長時間講義とGemini実API検証は[長時間講義の実測](#長時間講義の実測)を参照してください。
 
 
 ### 今回の拡張版の直接ワーカー実測
