@@ -64,7 +64,9 @@ KoeFlux ASR（旧 GoogleColab_Whisper）は、**Haas-ja v1.5 ONNX FP16** を標�
 [Modern GPUの利用ガイド](docs/modern-colab-guide.md) · [Release / 配布ファイル](https://github.com/Taichi2005/koeflux-asr/releases/tag/modern-gpu-2026.12.30-r2) · [QA記録](docs/modern-qa.md)
 
 > [!NOTE]
-> T4・日本語合成音声16.15秒1件で、r2実機のHaas FP16、Cohere 2、Granite TurboCTC、Cohere Nanoを確認。CUDA 13でのWhisper系の初回エラーはCUDA 12互換ライブラリ不足と確認し、一時修正でWhisper Turbo・large-v3・Kotobaを処理できました。現行r3候補そのものでもWhisper TurboはT4で成功（認識・保存0.92秒、ピーク955 MiB、4形式出力）。さらに同じr3でHaas FP16の68.36秒合成音声（三分割、4形式出力）と再実行スキップ・出力ハッシュ一致を確認しました。VADを有効にした同音声でも16発話区間・全16文・4形式出力を確認しました。Kitsune P-0.3Bも短音声で処理・4形式出力を確認しましたが、分割境界での誤認識・余分な末尾発話がありました。現在のT4にはVulkan ICDがなく、GGUFのVulkan推論は未確認です。Parakeet jaはColab Python 3.13の内側NeMo環境構築（ensurepip）で失敗し、認識未確認です。[QA記録](docs/modern-qa.md)。Gemini実API・TPU実機・長時間/URL入力は未検証です。
+> T4・日本語合成音声16.15秒1件で、r2実機のHaas FP16、Cohere 2、Granite TurboCTC、Cohere Nanoを確認。CUDA 13でのWhisper系の初回エラーはCUDA 12互換ライブラリ不足と確認し、一時修正でWhisper Turbo・large-v3・Kotobaを処理できました。現行r3候補そのものでもWhisper TurboはT4で成功（認識・保存0.92秒、ピーク955 MiB、4形式出力）。さらに同じr3でHaas FP16の68.36秒合成音声（三分割、4形式出力）と再実行スキップ・出力ハッシュ一致を確認しました。VADを有効にした同音声でも16発話区間・全16文・4形式出力を確認しました。Kitsune P-0.3Bも短音声で処理・4形式出力を確認しましたが、分割境界での誤認識・余分な末尾発話がありました。現在のT4にはVulkan ICDがなく、GGUFのVulkan推論は未確認です。Parakeet jaはColab Python 3.13の内側NeMo環境構築（ensurepip）で失敗し、認識未確認です。[QA記録](docs/modern-qa.md)。TPU実機・長時間/URL入力は未検証です。
+
+> **公開後のGemini実API検証（2026-12-30）**：無料枠の `gemini-3.8-flash` で合成音声の要約をエンドツーエンドで保存できました。同じ版の後処理関数とSDKで英語字幕翻訳（4区間の連番・時刻一致）とカスタム指示の保存を確認。翻訳の初回統合試行は失敗し、元の4出力は保持されました。`gemini-helium` はモデル情報取得に成功した一方、生成時にHTTP 503（混雑）が発生しました。混雑時は手動で3.8 Flashを選択できます。Geminiは初期OFFのままです。[追加QA記録](docs/modern-qa.md#post-release-gemini-api-smoke-2026-12-30)
 
 ## 無料ランタイムの選び方
 
