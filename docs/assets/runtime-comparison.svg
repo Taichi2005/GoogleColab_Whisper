@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="510" viewBox="0 0 1200 510" role="img" aria-labelledby="title desc">
-<title id="title">KoeFlux ASR — Choose your free Colab runtime</title><desc id="desc">T4 GPU: 65 FP16 TFLOPS, 16 GB, 320 GB/s, recommended Haas FP16. v5e-1 TPU: 197 BF16 TFLOPS, 16 GiB, 800 GB/s, default Granite TurboCTC, actual TPU inference unverified. Granite TurboCTC is an experimental speed candidate and the TPU default. Peak specs are not transcription speed.</desc>
+<title id="title">KoeFlux ASR — Choose your free Colab runtime</title><desc id="desc">T4 GPU: 65 FP16 TFLOPS, 16 GB, 320 GB/s, recommended Haas FP16. v5e-1 TPU: 197 BF16 TFLOPS, 16 GiB, 800 GB/s, default Granite TurboCTC, all seven TPU presets passed a v5e-1 synthetic Japanese ASR smoke test. Granite TurboCTC remains the default. Peak specs are not transcription speed.</desc>
 <defs><linearGradient id="bg"><stop stop-color="#101629"/><stop offset="1" stop-color="#172c40"/></linearGradient><linearGradient id="g"><stop stop-color="#21645f"/><stop offset="1" stop-color="#193b46"/></linearGradient><linearGradient id="t"><stop stop-color="#303c74"/><stop offset="1" stop-color="#222d50"/></linearGradient></defs>
 <rect width="1200" height="510" rx="28" fill="url(#bg)"/><rect x="1" y="1" width="1198" height="508" rx="27" stroke="#536c94" stroke-opacity=".6" fill="none"/>
 <g font-family="Arial, Helvetica, sans-serif">
@@ -11,14 +11,14 @@
 <text x="68" y="186" font-size="26" font-weight="800" fill="#f0fcfb">T4 GPU</text>
 <text x="632" y="186" font-size="26" font-weight="800" fill="#f4f5ff">v5e-1 TPU</text>
 <rect x="354" y="162" width="214" height="30" rx="15" fill="#80e6d0"/><text x="461" y="182" text-anchor="middle" font-size="13" font-weight="800" fill="#112b34">PRACTICAL DEFAULT</text>
-<rect x="917" y="162" width="215" height="30" rx="15" fill="#a8b6ff"/><text x="1024" y="182" text-anchor="middle" font-size="13" font-weight="800" fill="#202951">EXPERIMENTAL</text>
+<rect x="917" y="162" width="215" height="30" rx="15" fill="#a8b6ff"/><text x="1024" y="182" text-anchor="middle" font-size="13" font-weight="800" fill="#202951">7/7 PRESETS VERIFIED</text>
 <text x="68" y="250" font-size="51" font-weight="800" fill="#8aefd9">65</text><text x="147" y="247" font-size="18" fill="#cce7e8">FP16 TFLOPS</text>
 <text x="632" y="250" font-size="51" font-weight="800" fill="#b1bfff">197</text><text x="738" y="247" font-size="18" fill="#d5dcff">BF16 TFLOPS</text>
 <text x="68" y="282" font-size="20" fill="#e4f4f5">16 GB  /  320 GB/s class</text><text x="632" y="282" font-size="20" fill="#e2e7ff">16 GiB  /  800 GB/s</text>
 <path d="M68 299H568 M632 299H1132" stroke="#c8d6ef" stroke-opacity=".25"/>
 <text x="68" y="329" font-size="14" letter-spacing="1.5" font-weight="700" fill="#a0e8d8">RECOMMENDED MODEL</text><text x="632" y="329" font-size="14" letter-spacing="1.5" font-weight="700" fill="#bec9ff">DEFAULT MODEL</text>
 <text x="68" y="363" font-size="26" font-weight="800" fill="#fff">Haas-ja v1.5 FP16</text><text x="632" y="363" font-size="26" font-weight="800" fill="#fff">Granite TurboCTC</text>
-<text x="68" y="390" font-size="16" fill="#cce7e8">Prior T4 smoke test passed</text><text x="632" y="390" font-size="16" fill="#d5dcff">TPU hardware inference not yet verified</text>
-<text x="44" y="459" font-size="17" font-weight="700" fill="#dbeaff">Speed candidate for both: Granite TurboCTC</text>
+<text x="68" y="390" font-size="16" fill="#cce7e8">T4 hardware smoke tests passed</text><text x="632" y="390" font-size="16" fill="#d5dcff">v5e-1 hardware smoke tests passed</text>
+<text x="44" y="459" font-size="17" font-weight="700" fill="#dbeaff">TPU Granite: 304.7 s synthetic audio in 21.48 s (ASR + save)</text>
 <text x="44" y="484" font-size="15" fill="#afc1d6">Peak hardware performance is not measured ASR speed. Allocation depends on Colab availability.</text>
 </g></svg>
